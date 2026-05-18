@@ -1,0 +1,2564 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>IDP Courses Dashboard</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#d8f273" />
+    <!-- <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self';"> -->
+
+    <link rel="icon" type="image/x-icon" href="https://idpdefault.s3.ap-south-1.amazonaws.com/68a2c106bafa7.jpg">
+    <link href="https://idigitalpreneur.com/public/userend/css/style.css?v=1778844518" rel="stylesheet">
+    <link href="https://idigitalpreneur.com/public/userend/css/responsive.css?v=1778845805" rel="stylesheet">
+    <!-- <link href="https://idigitalpreneur.com/public/userend/css/additional.css" rel="stylesheet"> -->
+    <link href="https://idigitalpreneur.com/public/userend/plugin/bootstrap.min.css?v=1743661737" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://idigitalpreneur.com/public/userend/plugin/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/fontawesome.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/cropperjs@1.5.13/dist/cropper.min.css" rel="stylesheet">
+
+    <style>
+        .loader-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(23, 24, 33, 0.7);
+            /* semi-dark overlay */
+            backdrop-filter: blur(3px);
+            /* blur background */
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loader {
+            border: 8px solid #171821;
+            border-top: 8px solid #fff;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        #backArrowProfile {
+            cursor: pointer;
+        }
+
+        #backArrowProfile svg {
+            width: 40px;
+            height: 40px;
+            background-color: #dbff50;
+            padding: 10px;
+            border-radius: 100px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="loader-overlay" id="loader" style="display: none;">
+        <div class="loader"></div>
+    </div>
+
+    
+    <!-- Start Phone Alert -->
+    <div id="phoneAlert">
+        <div class="content">
+            <div class="logo">
+                <a href="https://idigitalpreneur.com"><img src="https://idigitalpreneur.com/public/img/idp-colored-logo_.png" alt="IDP Logo" /></a>
+            </div>
+            <p> For a better experience, please view this website on a screen larger than 768px.
+            </p>
+        </div>
+    </div>
+    <!-- Start Phone Alert -->
+
+    <!-- Start Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="https://idigitalpreneur.com"><img src="https://idigitalpreneur.com/public/img/idp-colored-logo_.png" alt="IDP Logo" /></a>
+            </div>
+            <div class="navigation">
+                <div class="navlink">
+                    <ul>
+                        <li>
+                            <a href="https://idigitalpreneur.com">Home</a>
+                        </li>
+                                                <li>
+                                                        <a href="https://idigitalpreneur.com/affiliate/dashboard">Affiliate Panel</a>
+                                                    </li>
+                                                <li>
+                            <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#profileModal">
+                                <div class="userProfile">
+                                    <div class="image">
+                                        <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/6987c1a4137a5.jpg" alt="Image" />
+                                    </div>
+                                    <div class="icon">
+                                        <img src="https://idigitalpreneur.com/public/userend/images/edit.svg" alt="Image" />
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                        <li id="navOpen">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="19" height="17" viewBox="0 0 19 17" fill="none">
+                                <path d="M17.5 14C17.8852 14.0002 18.2556 14.1486 18.5344 14.4144C18.8132 14.6802 18.979 15.0431 18.9975 15.4279C19.016 15.8127 18.8858 16.1898 18.6338 16.4812C18.3818 16.7726 18.0274 16.9558 17.644 16.993L17.5 17H1.5C1.11478 16.9998 0.744405 16.8514 0.465613 16.5856C0.186821 16.3198 0.020988 15.9569 0.00247574 15.5721C-0.0160365 15.1873 0.114192 14.8102 0.366175 14.5188C0.618159 14.2274 0.972581 14.0442 1.356 14.007L1.5 14H17.5ZM17.5 7C17.8978 7 18.2794 7.15804 18.5607 7.43934C18.842 7.72064 19 8.10218 19 8.5C19 8.89782 18.842 9.27936 18.5607 9.56066C18.2794 9.84196 17.8978 10 17.5 10H1.5C1.10218 10 0.720644 9.84196 0.43934 9.56066C0.158035 9.27936 0 8.89782 0 8.5C0 8.10218 0.158035 7.72064 0.43934 7.43934C0.720644 7.15804 1.10218 7 1.5 7H17.5ZM17.5 0C17.8978 0 18.2794 0.158035 18.5607 0.43934C18.842 0.720644 19 1.10218 19 1.5C19 1.89782 18.842 2.27936 18.5607 2.56066C18.2794 2.84196 17.8978 3 17.5 3H1.5C1.10218 3 0.720644 2.84196 0.43934 2.56066C0.158035 2.27936 0 1.89782 0 1.5C0 1.10218 0.158035 0.720644 0.43934 0.43934C0.720644 0.158035 1.10218 0 1.5 0H17.5Z" fill="white" />
+                            </svg>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- End Header -->
+
+
+    <!-- Start Aside -->
+    <aside>
+        <div class="sidemenu">
+            <!-- <button class="btn_slide" type="button"><i class="fa-solid fa-xmark"></i></button> -->
+            <div class="phonelogo">
+                <a href="https://idigitalpreneur.com"><img src="https://idigitalpreneur.com/public/userend/images/sidemenu_logo.png"
+                        alt="IDP Logo" /></a>
+            </div>
+            <div class="line"></div>
+            <div class="sidelink">
+
+                <div class="phonelink">
+                    <ul>
+                        <!-- <li>
+                            <a href="https://idigitalpreneur.com/dashboard-home" class="active">
+                                <div class="icon">
+                                    <img src="https://idigitalpreneur.com/public/userend/images/category.png"
+                                        alt="category.png" />
+                                    <img src="https://idigitalpreneur.com/public/userend/images/category.png"
+                                        alt="category.png" />
+
+                                </div>
+                                <span>Course Dashboard</span>
+                            </a>
+                        </li> -->
+                                                <li>
+                                                        <a href="https://idigitalpreneur.com/affiliate/dashboard">
+                                <div class="icon">
+                                    <img src="https://idigitalpreneur.com/public/userend/images/message.png"
+                                        alt="message.png') }}" />
+                                    <img src="https://idigitalpreneur.com/public/userend/images/Affiliate-panel-icon.svg"
+                                        alt="category.png" />
+                                </div>
+                                <span>Affiliate Panel</span>
+                            </a>
+                                                    </li>
+                                            </ul>
+                </div>
+                <div class="line">
+                </div>
+                <ul class="height_670">
+                    <li>
+                        <a href="https://idigitalpreneur.com/dashboard-home"
+                            class="active">
+                            <div class="icon">
+                            <img src="https://idigitalpreneur.com/public/userend/images/dashboard.png"
+                                        alt="category.png" />
+                                    <img src="https://idigitalpreneur.com/public/userend/images/Dashboard-New-icon.svg"
+                                        alt="category.png" />
+                                </div>
+                            <span>Dashboard</span>
+                        </a>
+                        <!-- <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#scanMeExtra">
+                            <div class="icon">
+                                <img src="https://idigitalpreneur.com/public/userend/images/columns-gap.svg" alt="category.png" />
+                                <img src="https://idigitalpreneur.com/public/userend/images/columns-gap.svg" alt="category.png" />
+                            </div>
+                            <span>Dashboard</span>
+                        </a> -->
+                    </li>
+                    <li>
+                        <a href="https://idigitalpreneur.com/dashboard-all-courses"
+                            class="">
+                            <div class="icon">
+                                <img src="https://idigitalpreneur.com/public/userend/images/folder-open.svg" alt="folder-open.svg" />
+                                <img src="https://idigitalpreneur.com/public/userend/images/Courses-new-icon.svg" alt="category.png" />
+                            </div>
+                            <span>My Courses</span>
+                        </a>
+                    </li>
+                    <!-- <li>
+                        <a href="javascript:void(0)" class="" data-bs-toggle="modal" data-bs-target="#launchingSoon">
+                            <div class="icon">
+                                <img src="https://idigitalpreneur.com/public/userend/images/freelancer.svg" alt="freelancer" />
+                                <img src="https://idigitalpreneur.com/public/userend/images/award.png" alt="category.png" />
+                            </div>
+                            <span>Freelancer</span>
+                        </a>
+                    </li> -->
+                    <li>
+                        <a href="https://idigitalpreneur.com/freelance" 
+                            class="">
+                            <div class="icon">
+                                <img src="https://idigitalpreneur.com/public/userend/images/freelancer.svg" alt="freelancer" />
+                                <img src="https://idigitalpreneur.com/public/userend/images/award.png" alt="category.png" />
+                            </div>
+                            <span>Freelancer</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://idigitalpreneur.com/dashboard-course-certificate"
+                            class="">
+                            <div class="icon">
+                                <img src="https://idigitalpreneur.com/public/userend/images/default.svg" alt="default.svg" />
+                                <img src="https://idigitalpreneur.com/public/userend/images/Get-your-certificate-icon.svg" alt="category.png" />
+                            </div>
+                            <span>Get Your Certificate</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://idigitalpreneur.com/choose-plan" class="">
+                            <div class="icon">
+                                <img src="https://idigitalpreneur.com/public/userend/images/sharp.svg" alt="sharp.svg" />
+                                <img src="https://idigitalpreneur.com/public/userend/images/Upgrade-plan-icon.svg" alt="category.png" />
+                            </div>
+                            <span>Upgrade Plan</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://idigitalpreneur.com/our-community" class="">
+                            <div class="icon">
+                                <img src="https://idigitalpreneur.com/public/userend/images/chart.svg" alt="chart.svg" />
+                                <img src="https://idigitalpreneur.com/public/userend/images/Recent-Update-icon.svg" alt="category.png" />
+                            </div>
+                            <span>Recent Updates</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://idigitalpreneur.com/favourite-courses"
+                            class="">
+                            <div class="icon">
+                                <img src="https://idigitalpreneur.com/public/userend/images/favourites.svg" alt="favourites.svg') }}" />
+                                <img src="https://idigitalpreneur.com/public/userend/images/Favourite-new-icon.svg" alt="category.png" />
+                            </div>
+                            <span>Favourites</span>
+                        </a>
+                    </li>
+                    <li><a href="https://idigitalpreneur.com/logout">
+                            <div class="icon">
+                                <img src="https://idigitalpreneur.com/public/userend/images/logout.svg" alt="logout" />
+                                <img src="https://idigitalpreneur.com/public/userend/images/Logout-new-icon.svg" alt="category.png" />
+                            </div>
+                            <span>Log Out</span>
+                        </a></li>
+                </ul>
+
+
+            </div>
+            <div class="line"></div>
+            <div id="applicationPrompt">
+                <!-- <button id="closeapplicationPrompt">&times;</button> -->
+                <img src="https://idigitalpreneur.com/public/userend/images/robot.svg" alt="robot.svg') }}" />
+                <h2><span>Download</span> Our Mobile App</h2>
+                <p>Do it for a new Experience...</p>
+                <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#scanMe">Download !</a>
+            </div>
+
+
+            <div class="logout">
+                <a href="https://idigitalpreneur.com/logout">
+                    <div class="icon">
+                        <img src="https://idigitalpreneur.com/public/userend/images/logout.svg" alt="logout" />
+                        <img src="https://idigitalpreneur.com/public/userend/images/category.png" alt="category.png" />
+                    </div>
+                    <span>Log Out</span>
+                </a>
+            </div>
+        </div>
+    </aside>
+    <!-- End Aside -->
+
+    <!-- Modal profileModal -->
+    <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <a id="backArrowProfile" style="display: none;">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
+                        <path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z" />
+                    </svg>
+                </a>
+                <div class="profile_making">
+                    <div class="uplode_image">
+                        <img id="profilePic" src="https://idpdefault.s3.ap-south-1.amazonaws.com/6987c1a4137a5.jpg" alt="Profile Picture">
+                        <label for="upload" onclick="$('#imageCropModal').click();">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </label>
+                        <input type="file" id="imageCropModal" accept="image/*" hidden>
+                    </div>
+                </div>
+
+                <!-- Modal for cropping -->
+                <div id="cropModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#000000d9; justify-content:center; align-items:center; z-index:9999;">
+                    <div class="content">
+                        <img id="cropImage">
+                        <div class="footer_btn">
+                            
+                            <button onclick="closeCropModal()">Cancel</button>
+                            <button id="cropBtn">Crop & Save</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text">
+                    <h4>zainish</h4>
+                    <p>zainishdaihan@gmail.com</p>
+                    <p>9170144242</p>
+                    <p>Referred by : Ravi Thakur</p>
+                    <a href="https://idigitalpreneur.com/download-invoice" id="downloadBtn">Click Here to Download Invoice</a>
+                    <br/>
+                                    </div>
+
+                <div class="course_img" id="packageProfile">
+                                            <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/_pro.png" alt="Package Image">
+                      
+                </div>
+
+                <form id="passwordForm">
+                    <input type="hidden" name="_token" value="fllZjE0kH7VOMxPBYNDlLaWfiTnkAO9jBHpvEbZI" autocomplete="off">                    <div id="profilePassword" style="display: none;">
+                        <div class="form-group">
+                            <input type="password" class="form-control" name="current_password" id="currentPassword"
+                                placeholder="Current Password" autocomplete="off">
+                            <span class="toggle-password" onclick="togglePassword('currentPassword', this)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye-slash" viewBox="0 0 16 16">
+                                    <path d="M13.359 11.238C15.06 9.72 16 8 16 8s-3-5.5-8-5.5a7 7 0 0 0-2.79.588l.77.771A6 6 0 0 1 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755q-.247.248-.517.486z" />
+                                    <path d="M11.297 9.176a3.5 3.5 0 0 0-4.474-4.474l.823.823a2.5 2.5 0 0 1 2.829 2.829zm-2.943 1.299.822.822a3.5 3.5 0 0 1-4.474-4.474l.823.823a2.5 2.5 0 0 0 2.829 2.829" />
+                                    <path d="M3.35 5.47q-.27.24-.518.487A13 13 0 0 0 1.172 8l.195.288c.335.48.83 1.12 1.465 1.755C4.121 11.332 5.881 12.5 8 12.5c.716 0 1.39-.133 2.02-.36l.77.772A7 7 0 0 1 8 13.5C3 13.5 0 8 0 8s.939-1.721 2.641-3.238l.708.709zm10.296 8.884-12-12 .708-.708 12 12z" />
+                                </svg></span>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" class="form-control" name="new_password" id="newPassword" placeholder="New Password"
+                                autocomplete="off">
+                            <span class="toggle-password" onclick="togglePassword('newPassword', this)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye-slash" viewBox="0 0 16 16">
+                                    <path d="M13.359 11.238C15.06 9.72 16 8 16 8s-3-5.5-8-5.5a7 7 0 0 0-2.79.588l.77.771A6 6 0 0 1 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755q-.247.248-.517.486z" />
+                                    <path d="M11.297 9.176a3.5 3.5 0 0 0-4.474-4.474l.823.823a2.5 2.5 0 0 1 2.829 2.829zm-2.943 1.299.822.822a3.5 3.5 0 0 1-4.474-4.474l.823.823a2.5 2.5 0 0 0 2.829 2.829" />
+                                    <path d="M3.35 5.47q-.27.24-.518.487A13 13 0 0 0 1.172 8l.195.288c.335.48.83 1.12 1.465 1.755C4.121 11.332 5.881 12.5 8 12.5c.716 0 1.39-.133 2.02-.36l.77.772A7 7 0 0 1 8 13.5C3 13.5 0 8 0 8s.939-1.721 2.641-3.238l.708.709zm10.296 8.884-12-12 .708-.708 12 12z" />
+                                </svg></span>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" class="form-control" name="confirm_password" id="reenterPassword"
+                                placeholder="Re enter New Password" autocomplete="off">
+                            <span class="toggle-password" onclick="togglePassword('reenterPassword', this)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye-slash" viewBox="0 0 16 16">
+                                    <path d="M13.359 11.238C15.06 9.72 16 8 16 8s-3-5.5-8-5.5a7 7 0 0 0-2.79.588l.77.771A6 6 0 0 1 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755q-.247.248-.517.486z" />
+                                    <path d="M11.297 9.176a3.5 3.5 0 0 0-4.474-4.474l.823.823a2.5 2.5 0 0 1 2.829 2.829zm-2.943 1.299.822.822a3.5 3.5 0 0 1-4.474-4.474l.823.823a2.5 2.5 0 0 0 2.829 2.829" />
+                                    <path d="M3.35 5.47q-.27.24-.518.487A13 13 0 0 0 1.172 8l.195.288c.335.48.83 1.12 1.465 1.755C4.121 11.332 5.881 12.5 8 12.5c.716 0 1.39-.133 2.02-.36l.77.772A7 7 0 0 1 8 13.5C3 13.5 0 8 0 8s.939-1.721 2.641-3.238l.708.709zm10.296 8.884-12-12 .708-.708 12 12z" />
+                                </svg></span>
+                        </div>
+                        <p class="password-error text-danger" style="display: none;"></p>
+                    </div>
+                    <div class="button_section">
+                                                        <div class="package_info" id="package_info">
+                                <p>Package - Pro</p>
+                            </div>
+                                                    
+                        <button type="button" id="passwordChange">Change Password</button>
+                        
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+    
+
+    <!-- Modal Intro -->
+    <div class="modal fade" id="intro" tabindex="-1" aria-labelledby="introModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="language">
+                        <!-- <select class="form-select me-2" aria-label="Default select example">
+                            <option selected>Language</option>
+                            <option value="1">Hindi</option>
+                            <option value="2">English</option>
+                            <option value="3">Tamil</option>
+                        </select> -->
+                    </div>
+                    <div class="images">
+                        <img src="https://idigitalpreneur.com/public/userend/images/6a545f541483b36733e91a8134a8dbc4d3f38df2.png" alt="">
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="text">
+                        <p>Hello</p>
+                        <h4>zainish,</h4>
+                        <form method="post" action="">
+                            <input type="hidden" name="_token" value="fllZjE0kH7VOMxPBYNDlLaWfiTnkAO9jBHpvEbZI" autocomplete="off">                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="agreeCheck">
+                                <label class="form-check-label" for="agreeCheck">Welcome to a New Beginning. You've just taken the first bold step toward transforming your journey. Now, let’s make it legendary.</label>
+                            </div>
+                        </form>
+                        <div class="videoSection">
+                            <iframe
+                                src="https://app.tpstreams.com/embed/n3j46e/spC4AESzy8y/?access_token=55b5714e-a3da-46e8-9e82-77662ffe6e3f"
+                                title="YouTube video player" frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn" data-bs-dismiss="modal">Go Back</button>
+                    <button type="button" class="btn" id="letsBeginBtn" disabled>Lets Begin <i
+                            class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal scanMe -->
+    <div class="modal" id="scanMe" tabindex="-1" aria-labelledby="scanMeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <h4>Download Now !</h4>
+                    <p>Experience a smoother, faster, and more powerful version of IDIGITALPRENEUR — right in your pocket.</p>
+                    <div class="images">
+                        <img src="https://idigitalpreneur.com/public/userend/images/scan-me.jpg" alt="">
+                    </div>
+                    <!-- <a href="javascript:void(0)">Connect with us !</a> -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Modal scanMe -->
+    <div class="modal" id="scanMeExtra" tabindex="-1" aria-labelledby="scanMeModalLabelExtra" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <h4>Almost there! Verify your email.</h4>
+                                            <p>Your email address is not yet verified. Please click the button below to receive a verification link on your registered email ID.</p>
+                                        <div class="images">
+                        <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/icon-email-verified.png" alt="">
+                    </div>
+                                        <a href="https://idigitalpreneur.com/verification-again/eyJpdiI6InBLdXRKRlFqVXRkc3ZveXkxMUJZelE9PSIsInZhbHVlIjoiNmYyOE5KYytpdlU3ZkVIdU4wNkxoQT09IiwibWFjIjoiYTJhZTM1Y2VjMDU5NzIzNmZlMDBkZmRjNGViNTI5MWRiZjRkZTJmNjc1Nzc0NDhiZTYzOTc1NTg5ZWExYThmMSIsInRhZyI6IiJ9">Verify Now!</a>
+                                    </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <script>
+        document.getElementById('openVerificationModal').addEventListener('click', function () {
+
+            // Get profile modal instance
+            const profileModalEl = document.getElementById('profileModal');
+            const profileModal = bootstrap.Modal.getInstance(profileModalEl);
+
+            // Hide profile modal first
+            if (profileModal) {
+                profileModal.hide();
+            }
+
+            // After small delay, open verification modal
+            setTimeout(() => {
+                const verificationModal = new bootstrap.Modal(document.getElementById('scanMeExtra'));
+                verificationModal.show();
+            }, 300); // smooth transition
+        });
+        </script>
+
+
+    <!-- Modal launchingSoon -->
+    <div class="modal" id="launchingSoon" tabindex="-1" aria-labelledby="launchingSoonModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <h4>Something awesome is coming.</h4>
+                    <p>We’re building this feature just for you. Stay tuned — it’s launching soon and it’s worth the wait. </p>
+
+                    <div class="images">
+                        <img src="https://idigitalpreneur.com/public/userend/images/launching_rocket.svg" alt="">
+                    </div>
+
+                    <a href="javascript:void(0)">Coming Soon !</a>
+                    <div class="d-none">
+                        <div class="row">
+                            <div class="col-6"><a href="javascript:void(0)">Watch Training Video</a></div>
+                            <div class="col-6"><a href="javascript:void(0)">Join as Freelancer</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="inactiveModal" tabindex="-1" aria-labelledby="launchingSoonModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <h4>Account Suspended</h4>
+                    <p>Your account has been suspended due to suspicious activity. Please contact our customer support at <i>+91-9625136861</i> or email us at <i>support@idigitalpreneur.com</i> for further assistance.</p>
+
+                    <div class="images">
+                        <img src="https://idigitalpreneur.com/public/userend/images/launching_rocket.svg" alt="">
+                    </div>
+
+                    <a href="mailto:support@idigitalpreneur.com">Connect with us !</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="noPlanModal" tabindex="-1" aria-labelledby="launchingSoonModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <h4>No Active Plan Found</h4>
+                    <p>You don't have an active plan to access this course. Please purchase a plan to continue.</p>
+
+                    <div class="images">
+                        <img src="https://idigitalpreneur.com/public/userend/images/launching_rocket.svg" alt="">
+                    </div>
+
+                    <a href="https://idigitalpreneur.com/choose-plan">Buy Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade " id="financeCourse" tabindex="-1" aria-labelledby="financeCourseModalLabel" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="upgradeprompt">
+                        <div class="image">
+                            <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/finance_book_with_coins.png" alt="SpaceX.svg" />
+                        </div>
+                        <div class="text">
+                            <h5><span>Show</span> Finance courses <br/><span>on your dashboard? Yes or No.</span></h5>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <a href="#" class="btn-option" data-value="1">Yes</a>
+                            </div>
+                            <div class="col-6">
+                                <a href="#" class="btn-option" data-value="0">No</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('.btn-option').on('click', function (e) {
+                e.preventDefault();
+
+                let value = $(this).data('value');
+
+                $.ajax({
+                    url: "https://idigitalpreneur.com/update-finance-preference",
+                    type: "POST",
+                    data: {
+                        _token: 'fllZjE0kH7VOMxPBYNDlLaWfiTnkAO9jBHpvEbZI',
+                        finance_courses: value
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            $('#financeCourse').modal('hide');
+
+                            // Reload the page after 500ms delay
+                            setTimeout(function () {
+                                location.reload();
+                            }, 500);
+                        }
+                    },
+                    error: function () {
+                        alert("Something went wrong. Please try again.");
+                    }
+                });
+            });
+        });
+    </script>
+
+
+    <script>
+        $(document).ready(function() {
+            // Enable/disable the "Let's Begin" button based on checkbox
+            $('#agreeCheck').on('change', function() {
+                $('#letsBeginBtn').prop('disabled', !this.checked);
+            });
+
+            // AJAX call on button click
+            $('#letsBeginBtn').click(function() {
+                $.ajax({
+                    url: "https://idigitalpreneur.com/become-affiliate", // Define this route in web.php
+                    method: "POST",
+                    data: {
+                        _token: "fllZjE0kH7VOMxPBYNDlLaWfiTnkAO9jBHpvEbZI"
+                    },
+                    success: function(response) {
+                        if (response.status === 'success') {
+                            window.location.href = "https://idigitalpreneur.com/affiliate/dashboard";
+                        } else {
+                            alert('Something went wrong. Try again.');
+                        }
+                    },
+                    error: function() {
+                        alert('Server error. Please try later.');
+                    }
+                });
+            });
+        });
+    </script>
+
+   <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const closeapplicationPrompt = document.getElementById('closeapplicationPrompt');
+        const applicationPrompt = document.getElementById('applicationPrompt');
+        const sidelink = document.querySelector('.sidelink');
+
+        if (closeapplicationPrompt && applicationPrompt && sidelink) {
+            closeapplicationPrompt.addEventListener('click', () => {
+                applicationPrompt.remove();
+                sidelink.style.height = "88%";
+            });
+        }
+    });
+</script>
+
+    <script>
+        // let slideMenu = document.querySelector('.btn_slide');
+        let navOpen = document.getElementById('navOpen');
+
+
+        navOpen.addEventListener('click', (event) => {
+            document.body.classList.add('nav_open');
+            event.stopPropagation();
+        });
+
+        document.body.addEventListener('click', (event) => {
+            if (document.body.classList.contains('nav_open')) {
+                document.body.classList.remove('nav_open');
+            }
+        });
+    </script>
+
+    <script>
+        const passwordChange = document.getElementById('passwordChange');
+        const profilePassword = document.getElementById('profilePassword');
+        const packageProfile = document.getElementById('packageProfile');
+        const package_info = document.getElementById('package_info');
+        const back_button = document.getElementById('backArrowProfile');
+
+
+        let isChangeMode = false; // flag to toggle between display and validation
+
+        passwordChange.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            // First click: Show password input fields
+            if (!isChangeMode) {
+                profilePassword.style.display = 'block';
+                back_button.style.display = 'block';
+                if (packageProfile) packageProfile.style.display = 'none';
+                if (package_info) package_info.style.display = 'none';
+
+                passwordChange.textContent = "Submit Password";
+                isChangeMode = true;
+            } else {
+                // Second click: Validate form fields
+                const current = document.getElementById("currentPassword").value.trim();
+                const newPass = document.getElementById("newPassword").value.trim();
+                const rePass = document.getElementById("reenterPassword").value.trim();
+
+                if (!current || !newPass || !rePass) {
+                    alert("All fields are required.");
+                    return;
+                }
+
+                if (!isStrongPassword(newPass)) {
+                    alert("Password must be at least 8 characters long, with uppercase, lowercase, number and special character.");
+                    return;
+                }
+
+                if (newPass !== rePass) {
+                    alert("New Password and Re-entered Password do not match.");
+                    return;
+                }
+
+                // If all validations pass — submit via AJAX
+                $.ajax({
+                    url: "https://idigitalpreneur.com/affiliate/profile/change-password",
+                    method: "POST",
+                    data: $('#passwordForm').serialize(),
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(response) {
+                        if (response.status === 'success') {
+                            alert(response.message);
+                            location.reload();
+                        } else {
+                            alert(response.message);
+                        }
+                    },
+                    error: function(xhr) {
+                        alert('Server error! Please try again.');
+                    }
+                });
+            }
+        });
+
+        function isStrongPassword(password) {
+            const minLength = /.{8,}/;
+            const upperCase = /[A-Z]/;
+            const lowerCase = /[a-z]/;
+            const digit = /[0-9]/;
+            const specialChar = /[!@#$%^&*(),.?":{}|<>]/;
+
+            return minLength.test(password)
+                && upperCase.test(password)
+                && lowerCase.test(password)
+                && digit.test(password)
+                && specialChar.test(password);
+        }
+
+        function validatePasswords() {
+            const newPassword = $('#newPassword').val();
+            const confirmPassword = $('#reenterPassword').val();
+            let errorMsg = "";
+
+            if (!isStrongPassword(newPassword)) {
+                errorMsg = "Password must be at least 8 characters long, with uppercase, lowercase, number and special character.";
+            } else if (confirmPassword.length > 0 && newPassword !== confirmPassword) {
+                errorMsg = "Password should be matched with new password.";
+            }
+
+            if (errorMsg) {
+                $(".password-error").text(errorMsg).show();
+            } else {
+                $(".password-error").hide();
+            }
+        }
+
+        $('#newPassword, #reenterPassword').on("keyup", function () {
+            validatePasswords();
+        });
+
+        back_button.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            profilePassword.style.display = 'none';
+            back_button.style.display = 'none';
+            if (packageProfile) packageProfile.style.display = 'flex';
+            if (package_info) package_info.style.display = 'flex';
+
+            passwordChange.textContent = "Change Password";
+            isChangeMode = false;
+        });
+
+        // Show/hide password toggle function (optional for eye icon)
+        function togglePassword(inputId, icon) {
+            const input = document.getElementById(inputId);
+            if (input.type === "password") {
+                input.type = "text";
+                icon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16">
+  <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/>
+  <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/>
+</svg>`;
+            } else {
+                input.type = "password";
+                icon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye-slash" viewBox="0 0 16 16">
+  <path d="M13.359 11.238C15.06 9.72 16 8 16 8s-3-5.5-8-5.5a7 7 0 0 0-2.79.588l.77.771A6 6 0 0 1 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755q-.247.248-.517.486z"/>
+  <path d="M11.297 9.176a3.5 3.5 0 0 0-4.474-4.474l.823.823a2.5 2.5 0 0 1 2.829 2.829zm-2.943 1.299.822.822a3.5 3.5 0 0 1-4.474-4.474l.823.823a2.5 2.5 0 0 0 2.829 2.829"/>
+  <path d="M3.35 5.47q-.27.24-.518.487A13 13 0 0 0 1.172 8l.195.288c.335.48.83 1.12 1.465 1.755C4.121 11.332 5.881 12.5 8 12.5c.716 0 1.39-.133 2.02-.36l.77.772A7 7 0 0 1 8 13.5C3 13.5 0 8 0 8s.939-1.721 2.641-3.238l.708.709zm10.296 8.884-12-12 .708-.708 12 12z"/>
+</svg>`;
+            }
+        }
+    </script>
+
+    <script>
+        let cropper;
+
+        $("#imageCropModal").on("change", function() {
+            const file = this.files[0];
+            if (!file) return;
+
+            // Check file type
+            if (file.type !== 'image/jpeg') {
+                alert("Only JPEG images are supported.");
+                $(this).val(''); // Reset file input
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                $("#cropImage").attr("src", e.target.result);
+                $("#cropModal").css("display", "flex");
+
+                if (cropper) cropper.destroy();
+                cropper = new Cropper(document.getElementById("cropImage"), {
+                    aspectRatio: 1,
+                    viewMode: 1,
+                    background: false,
+                    autoCropArea: 1
+                });
+            };
+            reader.readAsDataURL(file);
+        });
+
+
+        $("#cropBtn").on("click", function() {
+            const canvas = cropper.getCroppedCanvas({
+                width: 300,
+                height: 300
+            });
+
+            canvas.toBlob(function(blob) {
+                const formData = new FormData($("#imageUploadForm")[0]);
+                formData.set('image', blob, "cropped.jpg");
+
+                // Preview
+                $("#profilePreview").attr("src", URL.createObjectURL(blob));
+                $('#loader').show();
+
+                // Ajax Upload
+                $.ajax({
+                    type: "POST",
+                    url: "https://idigitalpreneur.com/affiliate/upload-image",
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    headers: {
+                        "X-CSRF-TOKEN": $('input[name="_token"]').val()
+                    },
+                    success: function(response) {
+                        $('#loader').hide();
+                        if (response.status === 'success') {
+                            window.location.href = "https://idigitalpreneur.com/dashboard-home";
+                        } else {
+                            alert("Upload failed, try again.");
+                        }
+                        closeCropModal();
+                    },
+                    error: function() {
+                        alert("Upload failed!");
+                        closeCropModal();
+                    }
+                });
+            });
+        });
+
+        function closeCropModal() {
+            $("#cropModal").hide();
+            if (cropper) {
+                cropper.destroy();
+                cropper = null;
+            }
+        }
+    </script>
+    <script>
+    var introModal = document.getElementById('intro');
+    var videoFrame = introModal.querySelector('iframe');
+    var originalSrc = videoFrame.src;
+
+    introModal.addEventListener('hidden.bs.modal', function () {
+        videoFrame.src = "";
+    });
+
+    introModal.addEventListener('shown.bs.modal', function () {
+        videoFrame.src = originalSrc;
+    });
+</script>
+<script>
+document.getElementById('downloadBtn').addEventListener('click', function(e) {
+    e.preventDefault();
+
+    const loader = document.getElementById('loader');
+    loader.style.display = 'flex';
+
+    fetch(this.href, {
+        method: 'GET',
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Download failed');
+        }
+        return response.blob();
+    })
+    .then(blob => {
+        const url = window.URL.createObjectURL(blob);
+
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = "invoice.pdf"; // dynamic optional
+        document.body.appendChild(a);
+        a.click();
+
+        a.remove();
+        window.URL.revokeObjectURL(url);
+    })
+    .catch(error => {
+        alert("Error downloading invoice");
+        console.error(error);
+    })
+    .finally(() => {
+        loader.style.display = 'none';
+    });
+});
+</script>
+    
+    <style>
+        @media(max-width: 767px) {
+            main {
+                padding: 0.260688217vw 0vw !important;
+            }
+        }
+    </style>
+    <!-- Start Loader -->
+    <!-- <div id="splashscreen">
+        <div class="container">
+            <div class="logo">
+                <img src="https://idigitalpreneur.com/public/userend/images/logo.svg" alt="IDP Logo" />
+            </div>
+            <div class="loadingprogress">
+                <div id="progressbar"></div>
+            </div>
+        </div>
+    </div> -->
+
+
+    <!-- End Loader -->
+    <main>
+        <div class="dashboard d-none d-md-block">
+                            <div class="notification">
+                    <div class="deal">
+                        <h4>Monetize Your Social Media | IDIGITALPRENEUR.</h4>
+                        <p><span>|</span> Join at <span>7PM May 15, 2026</span></p>
+                    </div>
+                    <div class="links">
+                        <a href="https://youtube.com/live/Re0g4Vnh0qQ?feature=share" target="_blank" class="track-click" data-type="youtube" data-webinar="1">
+                            <span><svg xmlns="http://www.w3.org/2000/svg" width="21" height="15" viewBox="0 0 21 15"
+                                    fill="none">
+                                    <g clip-path="url(#clip0_1737_7909)">
+                                        <path
+                                            d="M20.0473 2.24819C19.9297 1.81365 19.7003 1.4175 19.382 1.09917C19.0637 0.780851 18.6675 0.551467 18.233 0.433863C16.6422 0 10.2396 0 10.2396 0C10.2396 0 3.83672 0.0131328 2.24589 0.446996C1.81134 0.564607 1.41519 0.794003 1.09688 1.11234C0.77857 1.43068 0.549209 1.82685 0.431636 2.26141C-0.049553 5.088 -0.236215 9.39509 0.444849 12.1086C0.562434 12.5432 0.791801 12.9393 1.11011 13.2576C1.42842 13.576 1.82457 13.8053 2.2591 13.9229C3.84993 14.3568 10.2527 14.3568 10.2527 14.3568C10.2527 14.3568 16.6553 14.3568 18.2461 13.9229C18.6806 13.8054 19.0768 13.576 19.3951 13.2576C19.7134 12.9393 19.9428 12.5432 20.0604 12.1086C20.5679 9.27801 20.7243 4.97357 20.0473 2.24819Z"
+                                            fill="#FF0000" />
+                                        <path d="M8.20166 10.255L13.5131 7.17852L8.20166 4.10208V10.255Z" fill="white" />
+                                    </g>
+                                    <defs>
+                                        <clipPath id="clip0_1737_7909">
+                                            <rect width="20.5" height="14.4141" fill="white" />
+                                        </clipPath>
+                                    </defs>
+                                </svg>
+                            </span>Join on Youtube
+                        </a>
+
+                        <a href="https://us06web.zoom.us/j/87382413596?pwd=lY6YBXaYeR76fa7VeQKUqmtzTTxvKK.1" target="_blank" class="track-click" data-type="zoom" data-webinar="1">
+                            <span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                <g clip-path="url(#clip0_1785_7216)">
+                                    <ellipse cx="9" cy="9" rx="7" ry="6" fill="white"/>
+                                    <mask id="mask0_1785_7216" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="18" height="18">
+                                    <path d="M0 0H18V18H0V0Z" fill="white"/>
+                                    </mask>
+                                    <g mask="url(#mask0_1785_7216)">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M18 9C18 13.9703 13.9703 18 9 18C4.02975 18 0 13.9703 0 9C0 4.02975 4.02975 0 9 0C13.9703 0 18 4.02975 18 9ZM4.5 12.15H11.25V7.2C11.25 7.02272 11.2151 6.84717 11.1472 6.68338C11.0794 6.51959 10.98 6.37076 10.8546 6.24541C10.7292 6.12005 10.5804 6.02061 10.4166 5.95276C10.2528 5.88492 10.0773 5.85 9.9 5.85H3.15V10.8C3.15 11.158 3.29223 11.5014 3.54541 11.7546C3.67076 11.88 3.81959 11.9794 3.98338 12.0472C4.14717 12.1151 4.32272 12.15 4.5 12.15ZM12.15 10.35L14.85 12.15V5.85L12.15 7.65V10.35Z" fill="#529CFD"/>
+                                    </g>
+                                </g>
+                                <defs>
+                                    <clipPath id="clip0_1785_7216">
+                                    <rect width="18" height="18" fill="white"/>
+                                    </clipPath>
+                                </defs>
+                                </svg>
+                            </span>
+                            Join on Zoom
+                        </a>
+                    </div>
+                </div>
+              
+            <div class="row">
+                <div class="left">
+                    <div class="greeting">
+                        <h1>Welcome!
+                            <span class="only-phone"><img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/waving-hand.svg"
+                                    alt="waving-hand" /></span>
+                            <span class="name">
+                                                                <span>zainish</span>
+                                <span></span>
+                            </span>
+                            <span class="only-desktop"><img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/waving-hand.svg"
+                                    alt="waving-hand" /></span>
+                        </h1>
+                        <p>Learn something new everyday..</p>
+                    </div>
+
+                   
+
+                    <div class="premiumpluscourses">
+                        <div class="heading">
+                                                            <h2>Pro <span>Courses</span></h2>
+                                                        <a href="https://idigitalpreneur.com/dashboard-all-courses">View All</a>
+                        </div>
+                        <div class="coursesslider">
+                            <div class="row">
+                                
+                                                                                                        <div class="col-4">
+                                        <div class="single">
+                                            <div class="favourites favorite-btn "
+                                                id="favorite-btn-109" data-course-id="109"
+                                                data-user-id="580513">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                                    viewBox="0 0 13 12" fill="none">
+                                                    <path
+                                                        d="M6.29308 0.983103C5.60554 0.350904 4.70561 2.93754e-05 3.77159 0C3.27722 0.000514711 2.78784 0.0987896 2.3316 0.289169C1.87536 0.479548 1.46127 0.758273 1.11317 1.1093C-0.371582 2.60037 -0.370951 4.93255 1.11443 6.41731L5.74095 11.0438C5.84822 11.2325 6.05519 11.3543 6.29308 11.3543C6.39076 11.3533 6.48685 11.3295 6.57364 11.2847C6.66044 11.2398 6.73551 11.1753 6.79283 11.0962L11.4717 6.41731C12.9571 4.93192 12.9571 2.60037 11.4705 1.10678C11.1225 0.756395 10.7088 0.478236 10.253 0.288295C9.79719 0.0983543 9.30835 0.000378354 8.81457 0C7.88057 0.000152677 6.98068 0.35101 6.29308 0.983103ZM10.5782 1.99902C11.5645 2.99033 11.5651 4.53881 10.5795 5.52507L6.29308 9.81147L2.00667 5.52507C1.02104 4.53881 1.02167 2.99033 2.00541 2.00154C2.48497 1.5245 3.11219 1.26201 3.77159 1.26201C4.43099 1.26201 5.05568 1.5245 5.53146 2.00028L5.84696 2.31578C5.90551 2.37443 5.97505 2.42096 6.0516 2.45271C6.12815 2.48445 6.21021 2.50079 6.29308 2.50079C6.37595 2.50079 6.45801 2.48445 6.53456 2.45271C6.61111 2.42096 6.68065 2.37443 6.7392 2.31578L7.0547 2.00028C8.00878 1.0481 9.62541 1.05062 10.5782 1.99902Z"
+                                                        fill="white" />
+                                                    <path
+                                                        d="M6.295 11.35L5.38223 10.5335C2.1403 7.64501 0 5.73376 0 3.40191C0 1.49065 1.52339 0 3.46225 0C4.55758 0 5.60885 0.501008 6.295 1.28654C6.98116 0.501008 8.03242 0 9.12775 0C11.0666 0 12.59 1.49065 12.59 3.40191C12.59 5.73376 10.4497 7.64501 7.20778 10.5335L6.295 11.35Z"
+                                                        fill="#CD4141" />
+                                                </svg>
+                                            </div>
+                                            <a
+                                                href="https://idigitalpreneur.com/dashboard-open-video/hindi/eyJpdiI6IjFPRGN2cHViZUd2Y3ZzL1pWdk53U2c9PSIsInZhbHVlIjoib1IrRjN4WGdHNHI0eEpZbmhoTFVZZz09IiwibWFjIjoiOWMwMWI1MTJiNzRmMTgzZDJiMjYwM2YzNzk0NmE3NzlmMmEzY2RmYmE0NWRlYzJmMTA4OTQ5OTVmMjk0YTgyNSIsInRhZyI6IiJ9">
+                                                <div class="image">
+                                                    <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/69c7b6e4715fc.jpg"
+                                                        alt="Mobile Video Editing (Hindi)" />
+                                                </div>
+                                                <div class="text">
+                                                    <p> - Pari Jain -</p>
+                                                    <h5>Mobile Video Editing (Hindi)</h5>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+                                                                                                        <div class="col-4">
+                                        <div class="single">
+                                            <div class="favourites favorite-btn "
+                                                id="favorite-btn-105" data-course-id="105"
+                                                data-user-id="580513">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                                    viewBox="0 0 13 12" fill="none">
+                                                    <path
+                                                        d="M6.29308 0.983103C5.60554 0.350904 4.70561 2.93754e-05 3.77159 0C3.27722 0.000514711 2.78784 0.0987896 2.3316 0.289169C1.87536 0.479548 1.46127 0.758273 1.11317 1.1093C-0.371582 2.60037 -0.370951 4.93255 1.11443 6.41731L5.74095 11.0438C5.84822 11.2325 6.05519 11.3543 6.29308 11.3543C6.39076 11.3533 6.48685 11.3295 6.57364 11.2847C6.66044 11.2398 6.73551 11.1753 6.79283 11.0962L11.4717 6.41731C12.9571 4.93192 12.9571 2.60037 11.4705 1.10678C11.1225 0.756395 10.7088 0.478236 10.253 0.288295C9.79719 0.0983543 9.30835 0.000378354 8.81457 0C7.88057 0.000152677 6.98068 0.35101 6.29308 0.983103ZM10.5782 1.99902C11.5645 2.99033 11.5651 4.53881 10.5795 5.52507L6.29308 9.81147L2.00667 5.52507C1.02104 4.53881 1.02167 2.99033 2.00541 2.00154C2.48497 1.5245 3.11219 1.26201 3.77159 1.26201C4.43099 1.26201 5.05568 1.5245 5.53146 2.00028L5.84696 2.31578C5.90551 2.37443 5.97505 2.42096 6.0516 2.45271C6.12815 2.48445 6.21021 2.50079 6.29308 2.50079C6.37595 2.50079 6.45801 2.48445 6.53456 2.45271C6.61111 2.42096 6.68065 2.37443 6.7392 2.31578L7.0547 2.00028C8.00878 1.0481 9.62541 1.05062 10.5782 1.99902Z"
+                                                        fill="white" />
+                                                    <path
+                                                        d="M6.295 11.35L5.38223 10.5335C2.1403 7.64501 0 5.73376 0 3.40191C0 1.49065 1.52339 0 3.46225 0C4.55758 0 5.60885 0.501008 6.295 1.28654C6.98116 0.501008 8.03242 0 9.12775 0C11.0666 0 12.59 1.49065 12.59 3.40191C12.59 5.73376 10.4497 7.64501 7.20778 10.5335L6.295 11.35Z"
+                                                        fill="#CD4141" />
+                                                </svg>
+                                            </div>
+                                            <a
+                                                href="https://idigitalpreneur.com/dashboard-open-video/tamil/eyJpdiI6IkFFU0ZWd0FLbjBkWUlKeCt1R1lZRFE9PSIsInZhbHVlIjoicm16WXA2NDR6akZHVGRnTWpBNG1FZz09IiwibWFjIjoiYzk5OWNmY2UzNDdmNTU0ZjEwZTcwZTBjMjAxMzVlMTg2MTQ2ZDc2ZWM0NWUzODgxMjZjMDU3NjYxNjUwZTE1MCIsInRhZyI6IiJ9">
+                                                <div class="image">
+                                                    <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/6978692524318.jpg"
+                                                        alt="Mobile Video Editing (Tamil)" />
+                                                </div>
+                                                <div class="text">
+                                                    <p> - Bhagavath Singh -</p>
+                                                    <h5>Mobile Video Editing (Tamil)</h5>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+                                                                                                        <div class="col-4">
+                                        <div class="single">
+                                            <div class="favourites favorite-btn "
+                                                id="favorite-btn-101" data-course-id="101"
+                                                data-user-id="580513">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                                    viewBox="0 0 13 12" fill="none">
+                                                    <path
+                                                        d="M6.29308 0.983103C5.60554 0.350904 4.70561 2.93754e-05 3.77159 0C3.27722 0.000514711 2.78784 0.0987896 2.3316 0.289169C1.87536 0.479548 1.46127 0.758273 1.11317 1.1093C-0.371582 2.60037 -0.370951 4.93255 1.11443 6.41731L5.74095 11.0438C5.84822 11.2325 6.05519 11.3543 6.29308 11.3543C6.39076 11.3533 6.48685 11.3295 6.57364 11.2847C6.66044 11.2398 6.73551 11.1753 6.79283 11.0962L11.4717 6.41731C12.9571 4.93192 12.9571 2.60037 11.4705 1.10678C11.1225 0.756395 10.7088 0.478236 10.253 0.288295C9.79719 0.0983543 9.30835 0.000378354 8.81457 0C7.88057 0.000152677 6.98068 0.35101 6.29308 0.983103ZM10.5782 1.99902C11.5645 2.99033 11.5651 4.53881 10.5795 5.52507L6.29308 9.81147L2.00667 5.52507C1.02104 4.53881 1.02167 2.99033 2.00541 2.00154C2.48497 1.5245 3.11219 1.26201 3.77159 1.26201C4.43099 1.26201 5.05568 1.5245 5.53146 2.00028L5.84696 2.31578C5.90551 2.37443 5.97505 2.42096 6.0516 2.45271C6.12815 2.48445 6.21021 2.50079 6.29308 2.50079C6.37595 2.50079 6.45801 2.48445 6.53456 2.45271C6.61111 2.42096 6.68065 2.37443 6.7392 2.31578L7.0547 2.00028C8.00878 1.0481 9.62541 1.05062 10.5782 1.99902Z"
+                                                        fill="white" />
+                                                    <path
+                                                        d="M6.295 11.35L5.38223 10.5335C2.1403 7.64501 0 5.73376 0 3.40191C0 1.49065 1.52339 0 3.46225 0C4.55758 0 5.60885 0.501008 6.295 1.28654C6.98116 0.501008 8.03242 0 9.12775 0C11.0666 0 12.59 1.49065 12.59 3.40191C12.59 5.73376 10.4497 7.64501 7.20778 10.5335L6.295 11.35Z"
+                                                        fill="#CD4141" />
+                                                </svg>
+                                            </div>
+                                            <a
+                                                href="https://idigitalpreneur.com/dashboard-open-video/kannada/eyJpdiI6InVsUEtNdW5GYWpNcHVIRFZ6N0Nyb1E9PSIsInZhbHVlIjoiRnJKU1dYc2VFdTcvb1gwS1hYSG45Zz09IiwibWFjIjoiYzMxMDZlOGRkMjUwM2EzYmFmZWVhMzViYzQ1MWVkZWY2N2NmOTg5MjlhZWM2NGIzMDg3NDZiY2YyYmU3NjhmNyIsInRhZyI6IiJ9">
+                                                <div class="image">
+                                                    <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/696225ea45c5e.jpg"
+                                                        alt="Mobile Video Editing  (Kannada)" />
+                                                </div>
+                                                <div class="text">
+                                                    <p> - Syed Zabiulla -</p>
+                                                    <h5>Mobile Video Editing  (Kannada)</h5>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+                                                            </div>
+                        </div>
+
+                    </div>
+
+                    
+                </div>
+                <div class="right">
+                    <div class="search">
+                        <form action="" style="position:relative">
+                            <input type="text" id="courseSearchInput" placeholder="Find courses." />
+                            <!-- <button type="submit">
+                                <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/search.svg" alt="search" />
+                            </button> -->
+                            <div id="searchSuggestions" class="list-group">
+                            </div>
+                        </form>
+                    </div>
+                    
+                                            <div class="upgradeprompt">
+                            <div class="image">
+                                <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/SpaceX.svg" alt="SpaceX Logo') }}" />
+                            </div>
+                            <div class="text">
+                                                                    <h5>Ready to <span>Start</span>?</h5>
+                                    <h6>You're just <span>one click </span>away from unlocking your digital journey.</h6>
+                                                            </div>
+                            <a href="https://idigitalpreneur.com/choose-plan">Upgrade Now!</a>
+                        </div>
+                                        <!-- Start Hour Activity -->
+                    <div class="houractivity">
+                        <div class="heading">
+                            <div class="text">
+                                <h5>Focus Times</h5>
+                                <p>When People Like You Learn</p>
+                            </div>
+                        </div>
+                        <div class="chartdiv">
+                            <div id="activityChart">
+
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Hour Activity -->
+                </div>
+            </div>
+
+            <!-- Start Trending Courses -->
+            <div class="trendingcourses" style="margin-top: 0 !important;">
+                <div class="heading">
+                    <h2>Trending <span>Courses</span></h2>
+                </div>
+                <div class="trendingcoursesslider">
+                    <div class="row">
+                        
+                                                                                <div class="col-md-4">
+                                <div class="single">
+                                    <div class="image">
+                                        <div class="thumbnail">
+                                            <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/69ddd0d919152.jpg"
+                                                alt="Mastery of Stock Market Course" />
+                                        </div>
+                                                                                    <div class="locked">
+                                                <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/locked.svg" alt="locked" />
+                                            </div>
+                                                                                <div class="favourites favorite-btn "
+                                            id="favorite-btn-92"
+                                            data-course-id="92"
+                                            data-user-id="580513">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                                viewBox="0 0 13 12" fill="none">
+                                                <path
+                                                    d="M6.29308 0.983103C5.60554 0.350904 4.70561 2.93754e-05 3.77159 0C3.27722 0.000514711 2.78784 0.0987896 2.3316 0.289169C1.87536 0.479548 1.46127 0.758273 1.11317 1.1093C-0.371582 2.60037 -0.370951 4.93255 1.11443 6.41731L5.74095 11.0438C5.84822 11.2325 6.05519 11.3543 6.29308 11.3543C6.39076 11.3533 6.48685 11.3295 6.57364 11.2847C6.66044 11.2398 6.73551 11.1753 6.79283 11.0962L11.4717 6.41731C12.9571 4.93192 12.9571 2.60037 11.4705 1.10678C11.1225 0.756395 10.7088 0.478236 10.253 0.288295C9.79719 0.0983543 9.30835 0.000378354 8.81457 0C7.88057 0.000152677 6.98068 0.35101 6.29308 0.983103ZM10.5782 1.99902C11.5645 2.99033 11.5651 4.53881 10.5795 5.52507L6.29308 9.81147L2.00667 5.52507C1.02104 4.53881 1.02167 2.99033 2.00541 2.00154C2.48497 1.5245 3.11219 1.26201 3.77159 1.26201C4.43099 1.26201 5.05568 1.5245 5.53146 2.00028L5.84696 2.31578C5.90551 2.37443 5.97505 2.42096 6.0516 2.45271C6.12815 2.48445 6.21021 2.50079 6.29308 2.50079C6.37595 2.50079 6.45801 2.48445 6.53456 2.45271C6.61111 2.42096 6.68065 2.37443 6.7392 2.31578L7.0547 2.00028C8.00878 1.0481 9.62541 1.05062 10.5782 1.99902Z"
+                                                    fill="white" />
+                                                <path
+                                                    d="M6.295 11.35L5.38223 10.5335C2.1403 7.64501 0 5.73376 0 3.40191C0 1.49065 1.52339 0 3.46225 0C4.55758 0 5.60885 0.501008 6.295 1.28654C6.98116 0.501008 8.03242 0 9.12775 0C11.0666 0 12.59 1.49065 12.59 3.40191C12.59 5.73376 10.4497 7.64501 7.20778 10.5335L6.295 11.35Z"
+                                                    fill="#CD4141" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="text">
+                                        <h6>14 Hours, Hindi, English</h6>
+                                        <h4><span>Mastery of Stock Market Course</span></h4>
+                                                                                <p><p><span style="background-color:#ffffff;color:#283c50;">This comprehensive Mastery of Stock Market course provides a complete roadmap...</p>
+                                        <div class="row">
+                                                                                            <a href="https://idigitalpreneur.com/choose-plan">Upgrade Plan</a>
+                                                                                        <div class="mentor">
+                                                <div class="mentorname">
+                                                    <p>Rajat Sharma</p>
+                                                    <p>Instructor</p>
+                                                </div>
+                                                <div class="mentorimage">
+                                                    <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/68d771932cdb7.jpg"
+                                                        alt="Rajat Sharma">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                                                <div class="col-md-4">
+                                <div class="single">
+                                    <div class="image">
+                                        <div class="thumbnail">
+                                            <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/69e5f768c3551.jpg"
+                                                alt="Print On Demand" />
+                                        </div>
+                                                                                    <div class="locked">
+                                                <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/locked.svg" alt="locked" />
+                                            </div>
+                                                                                <div class="favourites favorite-btn "
+                                            id="favorite-btn-90"
+                                            data-course-id="90"
+                                            data-user-id="580513">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                                viewBox="0 0 13 12" fill="none">
+                                                <path
+                                                    d="M6.29308 0.983103C5.60554 0.350904 4.70561 2.93754e-05 3.77159 0C3.27722 0.000514711 2.78784 0.0987896 2.3316 0.289169C1.87536 0.479548 1.46127 0.758273 1.11317 1.1093C-0.371582 2.60037 -0.370951 4.93255 1.11443 6.41731L5.74095 11.0438C5.84822 11.2325 6.05519 11.3543 6.29308 11.3543C6.39076 11.3533 6.48685 11.3295 6.57364 11.2847C6.66044 11.2398 6.73551 11.1753 6.79283 11.0962L11.4717 6.41731C12.9571 4.93192 12.9571 2.60037 11.4705 1.10678C11.1225 0.756395 10.7088 0.478236 10.253 0.288295C9.79719 0.0983543 9.30835 0.000378354 8.81457 0C7.88057 0.000152677 6.98068 0.35101 6.29308 0.983103ZM10.5782 1.99902C11.5645 2.99033 11.5651 4.53881 10.5795 5.52507L6.29308 9.81147L2.00667 5.52507C1.02104 4.53881 1.02167 2.99033 2.00541 2.00154C2.48497 1.5245 3.11219 1.26201 3.77159 1.26201C4.43099 1.26201 5.05568 1.5245 5.53146 2.00028L5.84696 2.31578C5.90551 2.37443 5.97505 2.42096 6.0516 2.45271C6.12815 2.48445 6.21021 2.50079 6.29308 2.50079C6.37595 2.50079 6.45801 2.48445 6.53456 2.45271C6.61111 2.42096 6.68065 2.37443 6.7392 2.31578L7.0547 2.00028C8.00878 1.0481 9.62541 1.05062 10.5782 1.99902Z"
+                                                    fill="white" />
+                                                <path
+                                                    d="M6.295 11.35L5.38223 10.5335C2.1403 7.64501 0 5.73376 0 3.40191C0 1.49065 1.52339 0 3.46225 0C4.55758 0 5.60885 0.501008 6.295 1.28654C6.98116 0.501008 8.03242 0 9.12775 0C11.0666 0 12.59 1.49065 12.59 3.40191C12.59 5.73376 10.4497 7.64501 7.20778 10.5335L6.295 11.35Z"
+                                                    fill="#CD4141" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="text">
+                                        <h6>4 Hours, Hindi, English, Tamil, Telugu, Kannada</h6>
+                                        <h4><span>Print On Demand</span></h4>
+                                                                                <p><p><span style="color:#434343;">This comprehensive course teaches you how to start and scale a...</p>
+                                        <div class="row">
+                                                                                            <a href="https://idigitalpreneur.com/choose-plan">Upgrade Plan</a>
+                                                                                        <div class="mentor">
+                                                <div class="mentorname">
+                                                    <p>Danish Malik</p>
+                                                    <p>Instructor</p>
+                                                </div>
+                                                <div class="mentorimage">
+                                                    <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/688db28399d35.jpg"
+                                                        alt="Danish Malik">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                                                <div class="col-md-4">
+                                <div class="single">
+                                    <div class="image">
+                                        <div class="thumbnail">
+                                            <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/69e5f9999f1af.jpg"
+                                                alt="Python Decoded" />
+                                        </div>
+                                                                                    <div class="locked">
+                                                <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/locked.svg" alt="locked" />
+                                            </div>
+                                                                                <div class="favourites favorite-btn "
+                                            id="favorite-btn-88"
+                                            data-course-id="88"
+                                            data-user-id="580513">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                                viewBox="0 0 13 12" fill="none">
+                                                <path
+                                                    d="M6.29308 0.983103C5.60554 0.350904 4.70561 2.93754e-05 3.77159 0C3.27722 0.000514711 2.78784 0.0987896 2.3316 0.289169C1.87536 0.479548 1.46127 0.758273 1.11317 1.1093C-0.371582 2.60037 -0.370951 4.93255 1.11443 6.41731L5.74095 11.0438C5.84822 11.2325 6.05519 11.3543 6.29308 11.3543C6.39076 11.3533 6.48685 11.3295 6.57364 11.2847C6.66044 11.2398 6.73551 11.1753 6.79283 11.0962L11.4717 6.41731C12.9571 4.93192 12.9571 2.60037 11.4705 1.10678C11.1225 0.756395 10.7088 0.478236 10.253 0.288295C9.79719 0.0983543 9.30835 0.000378354 8.81457 0C7.88057 0.000152677 6.98068 0.35101 6.29308 0.983103ZM10.5782 1.99902C11.5645 2.99033 11.5651 4.53881 10.5795 5.52507L6.29308 9.81147L2.00667 5.52507C1.02104 4.53881 1.02167 2.99033 2.00541 2.00154C2.48497 1.5245 3.11219 1.26201 3.77159 1.26201C4.43099 1.26201 5.05568 1.5245 5.53146 2.00028L5.84696 2.31578C5.90551 2.37443 5.97505 2.42096 6.0516 2.45271C6.12815 2.48445 6.21021 2.50079 6.29308 2.50079C6.37595 2.50079 6.45801 2.48445 6.53456 2.45271C6.61111 2.42096 6.68065 2.37443 6.7392 2.31578L7.0547 2.00028C8.00878 1.0481 9.62541 1.05062 10.5782 1.99902Z"
+                                                    fill="white" />
+                                                <path
+                                                    d="M6.295 11.35L5.38223 10.5335C2.1403 7.64501 0 5.73376 0 3.40191C0 1.49065 1.52339 0 3.46225 0C4.55758 0 5.60885 0.501008 6.295 1.28654C6.98116 0.501008 8.03242 0 9.12775 0C11.0666 0 12.59 1.49065 12.59 3.40191C12.59 5.73376 10.4497 7.64501 7.20778 10.5335L6.295 11.35Z"
+                                                    fill="#CD4141" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="text">
+                                        <h6>19.78 Hours, English</h6>
+                                        <h4><span>Python Decoded</span></h4>
+                                                                                <p><p><span style="color:#434343;">The Python Decoded Course is your complete guide to Python programming,...</p>
+                                        <div class="row">
+                                                                                            <a href="https://idigitalpreneur.com/choose-plan">Upgrade Plan</a>
+                                                                                        <div class="mentor">
+                                                <div class="mentorname">
+                                                    <p>Anmol Punetha</p>
+                                                    <p>Instructor</p>
+                                                </div>
+                                                <div class="mentorimage">
+                                                    <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/688db1273a6ab.jpg"
+                                                        alt="Anmol Punetha">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                            </div>
+                </div>
+
+                <!-- End Trending Courses -->
+            </div>
+            <!-- End Trending Courses -->
+
+            <div class="row">
+                <div class="left">
+                    <div class="watchingcourse">
+                        <div class="heading">
+                            <h2>Courses<span> You are watching.</span></h2>
+                        </div>
+                        <div class="list">
+                                                                                            <div class="single">
+                                    <div class="image">
+                                        <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/69f4768c2c317.jpg"
+                                            alt="Complete Guide to Freelancing (Kannada)" />
+                                    </div>
+                                    <div class="text">
+                                        <h4>Complete Guide to Freelancing (Kannada)</h4>
+                                        
+                                        <p>Tejas Girish (Instructor)</p>
+                                    </div>
+                                    <div class="action">
+                                        <a
+                                            href="https://idigitalpreneur.com/dashboard-open-video/kannada/eyJpdiI6Imc5aFJyT2FWdVNrdHQvYVg2RlRKTkE9PSIsInZhbHVlIjoiZ0dFcEE1bDFwa0lERXZ5VGJuelhNQT09IiwibWFjIjoiNDM4MDk0NzYzMjk4YTQ0OWE4M2Y3MTdiNGIzNGNmNjM1MTY0ZDY2MTJiMjIxY2RkOTVkYjk4OWZhMzRjZjNlMCIsInRhZyI6IiJ9">Play</a>
+                                    </div>
+                                    <div class="progresss">
+                                        <div class="global" data-pie='{ "percent": 13 }'>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                                    </div>
+                    </div>
+                </div>
+                <div class="right">
+                    <div class="addnote">
+                        <div class="title">
+                            <h4>Today’s Skill Spark</h4>
+                            <!-- <a href="javascript:void(0)">Add <svg xmlns="http://www.w3.org/2000/svg" width="6" height="6"
+                                     viewBox="0 0 6 6" fill="none">
+                                     <path
+                                         d="M6 3.42857H3.42857V6H2.57143V3.42857H0V2.57143H2.57143V0H3.42857V2.57143H6V3.42857Z"
+                                         fill="black" />
+                                 </svg></a> -->
+                        </div>
+                        <div class="notes">
+                            <textarea name="notes" id="note" placeholder="The more you learn, the less you depend" disabled></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Start Learn Implement Grow -->
+            <div class="learn">
+                <div class="row">
+                    <div class="col-7">
+                        <div class="text">
+                            <h4>Learn.</h4>
+                            <h4>Implement.</h4>
+                            <h4>Grow.</h4>
+                        </div>
+                    </div>
+                    <div class="col-5">
+                        <div class="image">
+                            <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/Saly-15.svg" alt="footer logo" />
+                        </div>
+                    </div>
+                </div>
+                <hr />
+                <div class="footerlogo">
+                    <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/footer_logo.svg" alt="footer logo" />
+                </div>
+            </div>
+            <!-- End Learn Implement Grow -->
+        </div>
+
+        <!-- Phone View Starts Here -->
+
+        <div class="phone_dashboard d-block d-md-none">
+            <div class="container">
+                <div class="row">
+                    <div class="col-7 p-0">
+                        <div class="greeting">
+                            <h1>Welcome! <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/waving-hand.svg" alt="waving-hand">
+                                                                <br>
+                                <span>zainish </span> 
+                            </h1>
+                            <p>Learn something new everyday..</p>
+                        </div>
+                    </div>
+                                            <div class="col-5 p-0">
+                                                        <div class="btn_upgrade d-flex gap-2 justify-content-end align-items-center">
+                                <!-- <img src="https://idigitalpreneur.com/public/userend/images/rocket.svg" alt=""> -->
+                                <a href="https://idigitalpreneur.com/choose-plan">Upgrade Now!</a>
+                            </div>
+                        </div>
+                                    </div>
+                                    <div class="notification">
+                        <div class="deal">
+                            <h4>Monetize Your Social Media | IDIGITALPRENEUR</h4>
+                            <p><span>|</span> Join at <span>7PM May 15, 2026</span></p>
+                        </div>
+                        <div class="links">
+                            <a href="https://youtube.com/live/Re0g4Vnh0qQ?feature=share" target="_blank" class="track-click" data-type="youtube" data-webinar="1">
+                                <span><svg xmlns="http://www.w3.org/2000/svg" width="21" height="15" viewBox="0 0 21 15"
+                                        fill="none">
+                                        <g clip-path="url(#clip0_1737_7909)">
+                                            <path
+                                                d="M20.0473 2.24819C19.9297 1.81365 19.7003 1.4175 19.382 1.09917C19.0637 0.780851 18.6675 0.551467 18.233 0.433863C16.6422 0 10.2396 0 10.2396 0C10.2396 0 3.83672 0.0131328 2.24589 0.446996C1.81134 0.564607 1.41519 0.794003 1.09688 1.11234C0.77857 1.43068 0.549209 1.82685 0.431636 2.26141C-0.049553 5.088 -0.236215 9.39509 0.444849 12.1086C0.562434 12.5432 0.791801 12.9393 1.11011 13.2576C1.42842 13.576 1.82457 13.8053 2.2591 13.9229C3.84993 14.3568 10.2527 14.3568 10.2527 14.3568C10.2527 14.3568 16.6553 14.3568 18.2461 13.9229C18.6806 13.8054 19.0768 13.576 19.3951 13.2576C19.7134 12.9393 19.9428 12.5432 20.0604 12.1086C20.5679 9.27801 20.7243 4.97357 20.0473 2.24819Z"
+                                                fill="#FF0000" />
+                                            <path d="M8.20166 10.255L13.5131 7.17852L8.20166 4.10208V10.255Z"
+                                                fill="white" />
+                                        </g>
+                                        <defs>
+                                            <clipPath id="clip0_1737_7909">
+                                                <rect width="20.5" height="14.4141" fill="white" />
+                                            </clipPath>
+                                        </defs>
+                                    </svg>
+                                </span>Join on Youtube</a>
+
+                            <a href="https://us06web.zoom.us/j/87382413596?pwd=lY6YBXaYeR76fa7VeQKUqmtzTTxvKK.1" target="_blank" class="track-click" data-type="zoom" data-webinar="1">
+                                <span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                    <g clip-path="url(#clip0_1785_7216)">
+                                        <ellipse cx="9" cy="9" rx="7" ry="6" fill="white"/>
+                                        <mask id="mask0_1785_7216" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="18" height="18">
+                                        <path d="M0 0H18V18H0V0Z" fill="white"/>
+                                        </mask>
+                                        <g mask="url(#mask0_1785_7216)">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M18 9C18 13.9703 13.9703 18 9 18C4.02975 18 0 13.9703 0 9C0 4.02975 4.02975 0 9 0C13.9703 0 18 4.02975 18 9ZM4.5 12.15H11.25V7.2C11.25 7.02272 11.2151 6.84717 11.1472 6.68338C11.0794 6.51959 10.98 6.37076 10.8546 6.24541C10.7292 6.12005 10.5804 6.02061 10.4166 5.95276C10.2528 5.88492 10.0773 5.85 9.9 5.85H3.15V10.8C3.15 11.158 3.29223 11.5014 3.54541 11.7546C3.67076 11.88 3.81959 11.9794 3.98338 12.0472C4.14717 12.1151 4.32272 12.15 4.5 12.15ZM12.15 10.35L14.85 12.15V5.85L12.15 7.65V10.35Z" fill="#529CFD"/>
+                                        </g>
+                                    </g>
+                                    <defs>
+                                        <clipPath id="clip0_1785_7216">
+                                        <rect width="18" height="18" fill="white"/>
+                                        </clipPath>
+                                    </defs>
+                                    </svg>
+                                </span>
+                                Join on Zoom
+                            </a>
+                        </div>
+                    </div>
+                                <div class="search">
+                    <form action="">
+                        <input type="text" placeholder="Find courses.">
+                        <button type="submit">
+                            <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/search.svg" alt="search">
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="swiper swiper-container">
+                <div class="heading">
+                                            <h2>Pro <span>Courses</span></h2>
+                                        <a href="https://idigitalpreneur.com/dashboard-all-courses">View All</a>
+                </div>
+                <div class="swiper-wrapper">
+                                                                                                    <div class="swiper-slide">
+                                <div class="favourites  favorite-btn "
+                                    id="favorite-btn-109" data-course-id="109"
+                                    data-user-id="580513">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                        viewBox="0 0 13 12" fill="none">
+                                        <path
+                                            d="M6.29308 0.983103C5.60554 0.350904 4.70561 2.93754e-05 3.77159 0C3.27722 0.000514711 2.78784 0.0987896 2.3316 0.289169C1.87536 0.479548 1.46127 0.758273 1.11317 1.1093C-0.371582 2.60037 -0.370951 4.93255 1.11443 6.41731L5.74095 11.0438C5.84822 11.2325 6.05519 11.3543 6.29308 11.3543C6.39076 11.3533 6.48685 11.3295 6.57364 11.2847C6.66044 11.2398 6.73551 11.1753 6.79283 11.0962L11.4717 6.41731C12.9571 4.93192 12.9571 2.60037 11.4705 1.10678C11.1225 0.756395 10.7088 0.478236 10.253 0.288295C9.79719 0.0983543 9.30835 0.000378354 8.81457 0C7.88057 0.000152677 6.98068 0.35101 6.29308 0.983103ZM10.5782 1.99902C11.5645 2.99033 11.5651 4.53881 10.5795 5.52507L6.29308 9.81147L2.00667 5.52507C1.02104 4.53881 1.02167 2.99033 2.00541 2.00154C2.48497 1.5245 3.11219 1.26201 3.77159 1.26201C4.43099 1.26201 5.05568 1.5245 5.53146 2.00028L5.84696 2.31578C5.90551 2.37443 5.97505 2.42096 6.0516 2.45271C6.12815 2.48445 6.21021 2.50079 6.29308 2.50079C6.37595 2.50079 6.45801 2.48445 6.53456 2.45271C6.61111 2.42096 6.68065 2.37443 6.7392 2.31578L7.0547 2.00028C8.00878 1.0481 9.62541 1.05062 10.5782 1.99902Z"
+                                            fill="white"></path>
+                                        <path
+                                            d="M6.295 11.35L5.38223 10.5335C2.1403 7.64501 0 5.73376 0 3.40191C0 1.49065 1.52339 0 3.46225 0C4.55758 0 5.60885 0.501008 6.295 1.28654C6.98116 0.501008 8.03242 0 9.12775 0C11.0666 0 12.59 1.49065 12.59 3.40191C12.59 5.73376 10.4497 7.64501 7.20778 10.5335L6.295 11.35Z"
+                                            fill="#CD4141"></path>
+                                    </svg>
+                                </div>
+                                <a
+                                    href="https://idigitalpreneur.com/dashboard-open-video/hindi/eyJpdiI6Ik16TjU5Vmd0R0tteFhJQmlrcEw5L3c9PSIsInZhbHVlIjoiRGhmSU5oOEFRUTFUY3FHK1JlNk40UT09IiwibWFjIjoiZGQwZTZkNTI0MzEyYjg3ODQyMjAyNDc1MGUzYjEzNWZlMjVlY2UxMTkzZDkxYzQzYWFmNTM4OGY5YmMwZDViYiIsInRhZyI6IiJ9">
+                                    <div class="single">
+                                        <div class="image">
+                                            <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/69c7b6e4715fc.jpg" alt="Mobile Video Editing (Hindi)">
+                                        </div>
+
+                                        <div class="text">
+                                            <p> - Pari Jain -</p>
+                                            <h5>Mobile Video Editing (Hindi)</h5>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                                                                                                                            <div class="swiper-slide">
+                                <div class="favourites  favorite-btn "
+                                    id="favorite-btn-105" data-course-id="105"
+                                    data-user-id="580513">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                        viewBox="0 0 13 12" fill="none">
+                                        <path
+                                            d="M6.29308 0.983103C5.60554 0.350904 4.70561 2.93754e-05 3.77159 0C3.27722 0.000514711 2.78784 0.0987896 2.3316 0.289169C1.87536 0.479548 1.46127 0.758273 1.11317 1.1093C-0.371582 2.60037 -0.370951 4.93255 1.11443 6.41731L5.74095 11.0438C5.84822 11.2325 6.05519 11.3543 6.29308 11.3543C6.39076 11.3533 6.48685 11.3295 6.57364 11.2847C6.66044 11.2398 6.73551 11.1753 6.79283 11.0962L11.4717 6.41731C12.9571 4.93192 12.9571 2.60037 11.4705 1.10678C11.1225 0.756395 10.7088 0.478236 10.253 0.288295C9.79719 0.0983543 9.30835 0.000378354 8.81457 0C7.88057 0.000152677 6.98068 0.35101 6.29308 0.983103ZM10.5782 1.99902C11.5645 2.99033 11.5651 4.53881 10.5795 5.52507L6.29308 9.81147L2.00667 5.52507C1.02104 4.53881 1.02167 2.99033 2.00541 2.00154C2.48497 1.5245 3.11219 1.26201 3.77159 1.26201C4.43099 1.26201 5.05568 1.5245 5.53146 2.00028L5.84696 2.31578C5.90551 2.37443 5.97505 2.42096 6.0516 2.45271C6.12815 2.48445 6.21021 2.50079 6.29308 2.50079C6.37595 2.50079 6.45801 2.48445 6.53456 2.45271C6.61111 2.42096 6.68065 2.37443 6.7392 2.31578L7.0547 2.00028C8.00878 1.0481 9.62541 1.05062 10.5782 1.99902Z"
+                                            fill="white"></path>
+                                        <path
+                                            d="M6.295 11.35L5.38223 10.5335C2.1403 7.64501 0 5.73376 0 3.40191C0 1.49065 1.52339 0 3.46225 0C4.55758 0 5.60885 0.501008 6.295 1.28654C6.98116 0.501008 8.03242 0 9.12775 0C11.0666 0 12.59 1.49065 12.59 3.40191C12.59 5.73376 10.4497 7.64501 7.20778 10.5335L6.295 11.35Z"
+                                            fill="#CD4141"></path>
+                                    </svg>
+                                </div>
+                                <a
+                                    href="https://idigitalpreneur.com/dashboard-open-video/tamil/eyJpdiI6InZ4Ny9yWGFhdENBaU5lUDlib3dNUnc9PSIsInZhbHVlIjoiVkp6ZFZUMnJDQ3orR3RLbXVZRzVBZz09IiwibWFjIjoiMWNiMWE1M2Y2YzIxODIyZWY4ZWJlNWFmOGUyYWE4N2E5MmUxNjM5ZGM3MjUxYjI4MGZiYmMyMzkxN2JkYmM1NCIsInRhZyI6IiJ9">
+                                    <div class="single">
+                                        <div class="image">
+                                            <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/6978692524318.jpg" alt="Mobile Video Editing (Tamil)">
+                                        </div>
+
+                                        <div class="text">
+                                            <p> - Bhagavath Singh -</p>
+                                            <h5>Mobile Video Editing (Tamil)</h5>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                                                                                                                            <div class="swiper-slide">
+                                <div class="favourites  favorite-btn "
+                                    id="favorite-btn-101" data-course-id="101"
+                                    data-user-id="580513">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                        viewBox="0 0 13 12" fill="none">
+                                        <path
+                                            d="M6.29308 0.983103C5.60554 0.350904 4.70561 2.93754e-05 3.77159 0C3.27722 0.000514711 2.78784 0.0987896 2.3316 0.289169C1.87536 0.479548 1.46127 0.758273 1.11317 1.1093C-0.371582 2.60037 -0.370951 4.93255 1.11443 6.41731L5.74095 11.0438C5.84822 11.2325 6.05519 11.3543 6.29308 11.3543C6.39076 11.3533 6.48685 11.3295 6.57364 11.2847C6.66044 11.2398 6.73551 11.1753 6.79283 11.0962L11.4717 6.41731C12.9571 4.93192 12.9571 2.60037 11.4705 1.10678C11.1225 0.756395 10.7088 0.478236 10.253 0.288295C9.79719 0.0983543 9.30835 0.000378354 8.81457 0C7.88057 0.000152677 6.98068 0.35101 6.29308 0.983103ZM10.5782 1.99902C11.5645 2.99033 11.5651 4.53881 10.5795 5.52507L6.29308 9.81147L2.00667 5.52507C1.02104 4.53881 1.02167 2.99033 2.00541 2.00154C2.48497 1.5245 3.11219 1.26201 3.77159 1.26201C4.43099 1.26201 5.05568 1.5245 5.53146 2.00028L5.84696 2.31578C5.90551 2.37443 5.97505 2.42096 6.0516 2.45271C6.12815 2.48445 6.21021 2.50079 6.29308 2.50079C6.37595 2.50079 6.45801 2.48445 6.53456 2.45271C6.61111 2.42096 6.68065 2.37443 6.7392 2.31578L7.0547 2.00028C8.00878 1.0481 9.62541 1.05062 10.5782 1.99902Z"
+                                            fill="white"></path>
+                                        <path
+                                            d="M6.295 11.35L5.38223 10.5335C2.1403 7.64501 0 5.73376 0 3.40191C0 1.49065 1.52339 0 3.46225 0C4.55758 0 5.60885 0.501008 6.295 1.28654C6.98116 0.501008 8.03242 0 9.12775 0C11.0666 0 12.59 1.49065 12.59 3.40191C12.59 5.73376 10.4497 7.64501 7.20778 10.5335L6.295 11.35Z"
+                                            fill="#CD4141"></path>
+                                    </svg>
+                                </div>
+                                <a
+                                    href="https://idigitalpreneur.com/dashboard-open-video/kannada/eyJpdiI6ImlBK09GNnNXMUx4S1U5enZTWnRXVVE9PSIsInZhbHVlIjoiSE1FbmFJUUpGVFREd09EVUl6YW5Udz09IiwibWFjIjoiMzdmYmFiOGI5YjMzZjU4Y2RjMjU4ZGExNmQxMTY0NDhjZDEwMjE4NTY2NzZmNDI3ZGQ5NWRlOWNjMmJjMmU4ZiIsInRhZyI6IiJ9">
+                                    <div class="single">
+                                        <div class="image">
+                                            <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/696225ea45c5e.jpg" alt="Mobile Video Editing  (Kannada)">
+                                        </div>
+
+                                        <div class="text">
+                                            <p> - Syed Zabiulla -</p>
+                                            <h5>Mobile Video Editing  (Kannada)</h5>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                                                                                                                            <div class="swiper-slide">
+                                <div class="favourites  favorite-btn "
+                                    id="favorite-btn-100" data-course-id="100"
+                                    data-user-id="580513">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                        viewBox="0 0 13 12" fill="none">
+                                        <path
+                                            d="M6.29308 0.983103C5.60554 0.350904 4.70561 2.93754e-05 3.77159 0C3.27722 0.000514711 2.78784 0.0987896 2.3316 0.289169C1.87536 0.479548 1.46127 0.758273 1.11317 1.1093C-0.371582 2.60037 -0.370951 4.93255 1.11443 6.41731L5.74095 11.0438C5.84822 11.2325 6.05519 11.3543 6.29308 11.3543C6.39076 11.3533 6.48685 11.3295 6.57364 11.2847C6.66044 11.2398 6.73551 11.1753 6.79283 11.0962L11.4717 6.41731C12.9571 4.93192 12.9571 2.60037 11.4705 1.10678C11.1225 0.756395 10.7088 0.478236 10.253 0.288295C9.79719 0.0983543 9.30835 0.000378354 8.81457 0C7.88057 0.000152677 6.98068 0.35101 6.29308 0.983103ZM10.5782 1.99902C11.5645 2.99033 11.5651 4.53881 10.5795 5.52507L6.29308 9.81147L2.00667 5.52507C1.02104 4.53881 1.02167 2.99033 2.00541 2.00154C2.48497 1.5245 3.11219 1.26201 3.77159 1.26201C4.43099 1.26201 5.05568 1.5245 5.53146 2.00028L5.84696 2.31578C5.90551 2.37443 5.97505 2.42096 6.0516 2.45271C6.12815 2.48445 6.21021 2.50079 6.29308 2.50079C6.37595 2.50079 6.45801 2.48445 6.53456 2.45271C6.61111 2.42096 6.68065 2.37443 6.7392 2.31578L7.0547 2.00028C8.00878 1.0481 9.62541 1.05062 10.5782 1.99902Z"
+                                            fill="white"></path>
+                                        <path
+                                            d="M6.295 11.35L5.38223 10.5335C2.1403 7.64501 0 5.73376 0 3.40191C0 1.49065 1.52339 0 3.46225 0C4.55758 0 5.60885 0.501008 6.295 1.28654C6.98116 0.501008 8.03242 0 9.12775 0C11.0666 0 12.59 1.49065 12.59 3.40191C12.59 5.73376 10.4497 7.64501 7.20778 10.5335L6.295 11.35Z"
+                                            fill="#CD4141"></path>
+                                    </svg>
+                                </div>
+                                <a
+                                    href="https://idigitalpreneur.com/dashboard-open-video/kannada/eyJpdiI6Ijk1dmV4ekpmWDB5WCs4cUhKbThzbVE9PSIsInZhbHVlIjoiNXFMMHVUZnZSTEgzZFRjd0tNaUdZZz09IiwibWFjIjoiNGEzZjZhZDMzNTNkNDQ2NGM5MjkwNWIzNjAyYWE2ZjcyYTU2YzNkOTgzOGM3NGY4MjBmMzBiZDAxNjg4ZmRmYSIsInRhZyI6IiJ9">
+                                    <div class="single">
+                                        <div class="image">
+                                            <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/695cdb372bfdd.jpg" alt="Complete Guide to Freelancing (Kannada)">
+                                        </div>
+
+                                        <div class="text">
+                                            <p> - Tejas Girish -</p>
+                                            <h5>Complete Guide to Freelancing (Kannada)</h5>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                                                                                                                            <div class="swiper-slide">
+                                <div class="favourites  favorite-btn "
+                                    id="favorite-btn-79" data-course-id="79"
+                                    data-user-id="580513">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                        viewBox="0 0 13 12" fill="none">
+                                        <path
+                                            d="M6.29308 0.983103C5.60554 0.350904 4.70561 2.93754e-05 3.77159 0C3.27722 0.000514711 2.78784 0.0987896 2.3316 0.289169C1.87536 0.479548 1.46127 0.758273 1.11317 1.1093C-0.371582 2.60037 -0.370951 4.93255 1.11443 6.41731L5.74095 11.0438C5.84822 11.2325 6.05519 11.3543 6.29308 11.3543C6.39076 11.3533 6.48685 11.3295 6.57364 11.2847C6.66044 11.2398 6.73551 11.1753 6.79283 11.0962L11.4717 6.41731C12.9571 4.93192 12.9571 2.60037 11.4705 1.10678C11.1225 0.756395 10.7088 0.478236 10.253 0.288295C9.79719 0.0983543 9.30835 0.000378354 8.81457 0C7.88057 0.000152677 6.98068 0.35101 6.29308 0.983103ZM10.5782 1.99902C11.5645 2.99033 11.5651 4.53881 10.5795 5.52507L6.29308 9.81147L2.00667 5.52507C1.02104 4.53881 1.02167 2.99033 2.00541 2.00154C2.48497 1.5245 3.11219 1.26201 3.77159 1.26201C4.43099 1.26201 5.05568 1.5245 5.53146 2.00028L5.84696 2.31578C5.90551 2.37443 5.97505 2.42096 6.0516 2.45271C6.12815 2.48445 6.21021 2.50079 6.29308 2.50079C6.37595 2.50079 6.45801 2.48445 6.53456 2.45271C6.61111 2.42096 6.68065 2.37443 6.7392 2.31578L7.0547 2.00028C8.00878 1.0481 9.62541 1.05062 10.5782 1.99902Z"
+                                            fill="white"></path>
+                                        <path
+                                            d="M6.295 11.35L5.38223 10.5335C2.1403 7.64501 0 5.73376 0 3.40191C0 1.49065 1.52339 0 3.46225 0C4.55758 0 5.60885 0.501008 6.295 1.28654C6.98116 0.501008 8.03242 0 9.12775 0C11.0666 0 12.59 1.49065 12.59 3.40191C12.59 5.73376 10.4497 7.64501 7.20778 10.5335L6.295 11.35Z"
+                                            fill="#CD4141"></path>
+                                    </svg>
+                                </div>
+                                <a
+                                    href="https://idigitalpreneur.com/dashboard-open-video/hindi/eyJpdiI6IlV3S1JFaHpaa3lMVndRdE10ejR5cXc9PSIsInZhbHVlIjoiTnV4YTNmdC9tbkU4aTNkN0xCV1A2Zz09IiwibWFjIjoiYzVmZTI1MGY5MWUyMjk2MjMzN2U2MWE4YWM0YjgwYWQ1ZjQ4YTJkMDE1YWFmMzExYzdmODJhMzg0OTFlYTc4NCIsInRhZyI6IiJ9">
+                                    <div class="single">
+                                        <div class="image">
+                                            <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/67ee5bac6196e.jpg" alt="Ace The Interview">
+                                        </div>
+
+                                        <div class="text">
+                                            <p> - Dr. Sneha Sharma -</p>
+                                            <h5>Ace The Interview</h5>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                                                                                                                            <div class="swiper-slide">
+                                <div class="favourites  favorite-btn "
+                                    id="favorite-btn-70" data-course-id="70"
+                                    data-user-id="580513">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                        viewBox="0 0 13 12" fill="none">
+                                        <path
+                                            d="M6.29308 0.983103C5.60554 0.350904 4.70561 2.93754e-05 3.77159 0C3.27722 0.000514711 2.78784 0.0987896 2.3316 0.289169C1.87536 0.479548 1.46127 0.758273 1.11317 1.1093C-0.371582 2.60037 -0.370951 4.93255 1.11443 6.41731L5.74095 11.0438C5.84822 11.2325 6.05519 11.3543 6.29308 11.3543C6.39076 11.3533 6.48685 11.3295 6.57364 11.2847C6.66044 11.2398 6.73551 11.1753 6.79283 11.0962L11.4717 6.41731C12.9571 4.93192 12.9571 2.60037 11.4705 1.10678C11.1225 0.756395 10.7088 0.478236 10.253 0.288295C9.79719 0.0983543 9.30835 0.000378354 8.81457 0C7.88057 0.000152677 6.98068 0.35101 6.29308 0.983103ZM10.5782 1.99902C11.5645 2.99033 11.5651 4.53881 10.5795 5.52507L6.29308 9.81147L2.00667 5.52507C1.02104 4.53881 1.02167 2.99033 2.00541 2.00154C2.48497 1.5245 3.11219 1.26201 3.77159 1.26201C4.43099 1.26201 5.05568 1.5245 5.53146 2.00028L5.84696 2.31578C5.90551 2.37443 5.97505 2.42096 6.0516 2.45271C6.12815 2.48445 6.21021 2.50079 6.29308 2.50079C6.37595 2.50079 6.45801 2.48445 6.53456 2.45271C6.61111 2.42096 6.68065 2.37443 6.7392 2.31578L7.0547 2.00028C8.00878 1.0481 9.62541 1.05062 10.5782 1.99902Z"
+                                            fill="white"></path>
+                                        <path
+                                            d="M6.295 11.35L5.38223 10.5335C2.1403 7.64501 0 5.73376 0 3.40191C0 1.49065 1.52339 0 3.46225 0C4.55758 0 5.60885 0.501008 6.295 1.28654C6.98116 0.501008 8.03242 0 9.12775 0C11.0666 0 12.59 1.49065 12.59 3.40191C12.59 5.73376 10.4497 7.64501 7.20778 10.5335L6.295 11.35Z"
+                                            fill="#CD4141"></path>
+                                    </svg>
+                                </div>
+                                <a
+                                    href="https://idigitalpreneur.com/dashboard-open-video/english/eyJpdiI6ImkzNjU5SFIxZUwyeFN1MEZmZ3EwYVE9PSIsInZhbHVlIjoiRDhHS0VNMVdCaXhQZjRRaUtIemtxdz09IiwibWFjIjoiMjc2MDc2NmJiOTQzNTI0MGYxOTc3YzQyYzUwMmY4MjdiMjg0MWFmMjJhZTNjNTQ2N2U2ZGU1OTI2ZTk2ZDU5NiIsInRhZyI6IiJ9">
+                                    <div class="single">
+                                        <div class="image">
+                                            <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/67ee66dcc7ea6.jpg" alt="Masterclass in Digital Marketing">
+                                        </div>
+
+                                        <div class="text">
+                                            <p> - Kautilya Roshan -</p>
+                                            <h5>Masterclass in Digital Marketing</h5>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                                                                                                                            <div class="swiper-slide">
+                                <div class="favourites  favorite-btn "
+                                    id="favorite-btn-68" data-course-id="68"
+                                    data-user-id="580513">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                        viewBox="0 0 13 12" fill="none">
+                                        <path
+                                            d="M6.29308 0.983103C5.60554 0.350904 4.70561 2.93754e-05 3.77159 0C3.27722 0.000514711 2.78784 0.0987896 2.3316 0.289169C1.87536 0.479548 1.46127 0.758273 1.11317 1.1093C-0.371582 2.60037 -0.370951 4.93255 1.11443 6.41731L5.74095 11.0438C5.84822 11.2325 6.05519 11.3543 6.29308 11.3543C6.39076 11.3533 6.48685 11.3295 6.57364 11.2847C6.66044 11.2398 6.73551 11.1753 6.79283 11.0962L11.4717 6.41731C12.9571 4.93192 12.9571 2.60037 11.4705 1.10678C11.1225 0.756395 10.7088 0.478236 10.253 0.288295C9.79719 0.0983543 9.30835 0.000378354 8.81457 0C7.88057 0.000152677 6.98068 0.35101 6.29308 0.983103ZM10.5782 1.99902C11.5645 2.99033 11.5651 4.53881 10.5795 5.52507L6.29308 9.81147L2.00667 5.52507C1.02104 4.53881 1.02167 2.99033 2.00541 2.00154C2.48497 1.5245 3.11219 1.26201 3.77159 1.26201C4.43099 1.26201 5.05568 1.5245 5.53146 2.00028L5.84696 2.31578C5.90551 2.37443 5.97505 2.42096 6.0516 2.45271C6.12815 2.48445 6.21021 2.50079 6.29308 2.50079C6.37595 2.50079 6.45801 2.48445 6.53456 2.45271C6.61111 2.42096 6.68065 2.37443 6.7392 2.31578L7.0547 2.00028C8.00878 1.0481 9.62541 1.05062 10.5782 1.99902Z"
+                                            fill="white"></path>
+                                        <path
+                                            d="M6.295 11.35L5.38223 10.5335C2.1403 7.64501 0 5.73376 0 3.40191C0 1.49065 1.52339 0 3.46225 0C4.55758 0 5.60885 0.501008 6.295 1.28654C6.98116 0.501008 8.03242 0 9.12775 0C11.0666 0 12.59 1.49065 12.59 3.40191C12.59 5.73376 10.4497 7.64501 7.20778 10.5335L6.295 11.35Z"
+                                            fill="#CD4141"></path>
+                                    </svg>
+                                </div>
+                                <a
+                                    href="https://idigitalpreneur.com/dashboard-open-video/english/eyJpdiI6Ii8vTTE2amlDdXRUL1dKVmpLUFpDNWc9PSIsInZhbHVlIjoiS0t5cms2VkxicXRLVkt3VnQraVp1dz09IiwibWFjIjoiY2Y3ODNjOWNhNzAxN2UwOTU2OTI5NDJhZjFjNmM3YWVmYjA0MmJlODE2MmRmMTg4OTg2ODE4MDEwZGZlMTNkMiIsInRhZyI6IiJ9">
+                                    <div class="single">
+                                        <div class="image">
+                                            <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/688751378e62d.jpg" alt="The Art of Smart Copywriting">
+                                        </div>
+
+                                        <div class="text">
+                                            <p> - Punita Parekh -</p>
+                                            <h5>The Art of Smart Copywriting</h5>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                                                                                                                            <div class="swiper-slide">
+                                <div class="favourites  favorite-btn "
+                                    id="favorite-btn-35" data-course-id="35"
+                                    data-user-id="580513">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                        viewBox="0 0 13 12" fill="none">
+                                        <path
+                                            d="M6.29308 0.983103C5.60554 0.350904 4.70561 2.93754e-05 3.77159 0C3.27722 0.000514711 2.78784 0.0987896 2.3316 0.289169C1.87536 0.479548 1.46127 0.758273 1.11317 1.1093C-0.371582 2.60037 -0.370951 4.93255 1.11443 6.41731L5.74095 11.0438C5.84822 11.2325 6.05519 11.3543 6.29308 11.3543C6.39076 11.3533 6.48685 11.3295 6.57364 11.2847C6.66044 11.2398 6.73551 11.1753 6.79283 11.0962L11.4717 6.41731C12.9571 4.93192 12.9571 2.60037 11.4705 1.10678C11.1225 0.756395 10.7088 0.478236 10.253 0.288295C9.79719 0.0983543 9.30835 0.000378354 8.81457 0C7.88057 0.000152677 6.98068 0.35101 6.29308 0.983103ZM10.5782 1.99902C11.5645 2.99033 11.5651 4.53881 10.5795 5.52507L6.29308 9.81147L2.00667 5.52507C1.02104 4.53881 1.02167 2.99033 2.00541 2.00154C2.48497 1.5245 3.11219 1.26201 3.77159 1.26201C4.43099 1.26201 5.05568 1.5245 5.53146 2.00028L5.84696 2.31578C5.90551 2.37443 5.97505 2.42096 6.0516 2.45271C6.12815 2.48445 6.21021 2.50079 6.29308 2.50079C6.37595 2.50079 6.45801 2.48445 6.53456 2.45271C6.61111 2.42096 6.68065 2.37443 6.7392 2.31578L7.0547 2.00028C8.00878 1.0481 9.62541 1.05062 10.5782 1.99902Z"
+                                            fill="white"></path>
+                                        <path
+                                            d="M6.295 11.35L5.38223 10.5335C2.1403 7.64501 0 5.73376 0 3.40191C0 1.49065 1.52339 0 3.46225 0C4.55758 0 5.60885 0.501008 6.295 1.28654C6.98116 0.501008 8.03242 0 9.12775 0C11.0666 0 12.59 1.49065 12.59 3.40191C12.59 5.73376 10.4497 7.64501 7.20778 10.5335L6.295 11.35Z"
+                                            fill="#CD4141"></path>
+                                    </svg>
+                                </div>
+                                <a
+                                    href="https://idigitalpreneur.com/dashboard-open-video/hindi/eyJpdiI6Imgva3NJUkdkNnQ5ZTV6dExObUoxaEE9PSIsInZhbHVlIjoid3JSb1lvaU9IbWd0VGs2K1JkcnA4Zz09IiwibWFjIjoiN2ZhNjY2MWE3YzQ5OWU3OWJkYjRlZGFkOTg0OGUzYzYyNTVlZjYwNzJlZWRmMTVmYTc4NzJmYjE1YzcyNzRmYSIsInRhZyI6IiJ9">
+                                    <div class="single">
+                                        <div class="image">
+                                            <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/67ef62707b858.jpg" alt="Mastering Facebook Ads">
+                                        </div>
+
+                                        <div class="text">
+                                            <p> - Aryan Tripathi -</p>
+                                            <h5>Mastering Facebook Ads</h5>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                                                                                                                            <div class="swiper-slide">
+                                <div class="favourites  favorite-btn "
+                                    id="favorite-btn-28" data-course-id="28"
+                                    data-user-id="580513">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                        viewBox="0 0 13 12" fill="none">
+                                        <path
+                                            d="M6.29308 0.983103C5.60554 0.350904 4.70561 2.93754e-05 3.77159 0C3.27722 0.000514711 2.78784 0.0987896 2.3316 0.289169C1.87536 0.479548 1.46127 0.758273 1.11317 1.1093C-0.371582 2.60037 -0.370951 4.93255 1.11443 6.41731L5.74095 11.0438C5.84822 11.2325 6.05519 11.3543 6.29308 11.3543C6.39076 11.3533 6.48685 11.3295 6.57364 11.2847C6.66044 11.2398 6.73551 11.1753 6.79283 11.0962L11.4717 6.41731C12.9571 4.93192 12.9571 2.60037 11.4705 1.10678C11.1225 0.756395 10.7088 0.478236 10.253 0.288295C9.79719 0.0983543 9.30835 0.000378354 8.81457 0C7.88057 0.000152677 6.98068 0.35101 6.29308 0.983103ZM10.5782 1.99902C11.5645 2.99033 11.5651 4.53881 10.5795 5.52507L6.29308 9.81147L2.00667 5.52507C1.02104 4.53881 1.02167 2.99033 2.00541 2.00154C2.48497 1.5245 3.11219 1.26201 3.77159 1.26201C4.43099 1.26201 5.05568 1.5245 5.53146 2.00028L5.84696 2.31578C5.90551 2.37443 5.97505 2.42096 6.0516 2.45271C6.12815 2.48445 6.21021 2.50079 6.29308 2.50079C6.37595 2.50079 6.45801 2.48445 6.53456 2.45271C6.61111 2.42096 6.68065 2.37443 6.7392 2.31578L7.0547 2.00028C8.00878 1.0481 9.62541 1.05062 10.5782 1.99902Z"
+                                            fill="white"></path>
+                                        <path
+                                            d="M6.295 11.35L5.38223 10.5335C2.1403 7.64501 0 5.73376 0 3.40191C0 1.49065 1.52339 0 3.46225 0C4.55758 0 5.60885 0.501008 6.295 1.28654C6.98116 0.501008 8.03242 0 9.12775 0C11.0666 0 12.59 1.49065 12.59 3.40191C12.59 5.73376 10.4497 7.64501 7.20778 10.5335L6.295 11.35Z"
+                                            fill="#CD4141"></path>
+                                    </svg>
+                                </div>
+                                <a
+                                    href="https://idigitalpreneur.com/dashboard-open-video/hindi/eyJpdiI6Ik80S0VCc1NvTjBIY24wbG9qakdDVlE9PSIsInZhbHVlIjoiaEZsQ3hMNWFhSkVHUThsY3E2TkRCUT09IiwibWFjIjoiN2Q2OTlkZjQzZmM4OTA1ZDZkMjFkMzQyMTA4YTRlOGY1OWM2NWJmNTZmM2JiNGU0ZmQ1NTFjMmJlMDEyNGQwZCIsInRhZyI6IiJ9">
+                                    <div class="single">
+                                        <div class="image">
+                                            <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/67ef6f9c5a6b2.jpg" alt="Instagram Marketing Automation">
+                                        </div>
+
+                                        <div class="text">
+                                            <p> - Sahil Gujral -</p>
+                                            <h5>Instagram Marketing Automation</h5>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                                                                                                                            <div class="swiper-slide">
+                                <div class="favourites  favorite-btn "
+                                    id="favorite-btn-19" data-course-id="19"
+                                    data-user-id="580513">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                        viewBox="0 0 13 12" fill="none">
+                                        <path
+                                            d="M6.29308 0.983103C5.60554 0.350904 4.70561 2.93754e-05 3.77159 0C3.27722 0.000514711 2.78784 0.0987896 2.3316 0.289169C1.87536 0.479548 1.46127 0.758273 1.11317 1.1093C-0.371582 2.60037 -0.370951 4.93255 1.11443 6.41731L5.74095 11.0438C5.84822 11.2325 6.05519 11.3543 6.29308 11.3543C6.39076 11.3533 6.48685 11.3295 6.57364 11.2847C6.66044 11.2398 6.73551 11.1753 6.79283 11.0962L11.4717 6.41731C12.9571 4.93192 12.9571 2.60037 11.4705 1.10678C11.1225 0.756395 10.7088 0.478236 10.253 0.288295C9.79719 0.0983543 9.30835 0.000378354 8.81457 0C7.88057 0.000152677 6.98068 0.35101 6.29308 0.983103ZM10.5782 1.99902C11.5645 2.99033 11.5651 4.53881 10.5795 5.52507L6.29308 9.81147L2.00667 5.52507C1.02104 4.53881 1.02167 2.99033 2.00541 2.00154C2.48497 1.5245 3.11219 1.26201 3.77159 1.26201C4.43099 1.26201 5.05568 1.5245 5.53146 2.00028L5.84696 2.31578C5.90551 2.37443 5.97505 2.42096 6.0516 2.45271C6.12815 2.48445 6.21021 2.50079 6.29308 2.50079C6.37595 2.50079 6.45801 2.48445 6.53456 2.45271C6.61111 2.42096 6.68065 2.37443 6.7392 2.31578L7.0547 2.00028C8.00878 1.0481 9.62541 1.05062 10.5782 1.99902Z"
+                                            fill="white"></path>
+                                        <path
+                                            d="M6.295 11.35L5.38223 10.5335C2.1403 7.64501 0 5.73376 0 3.40191C0 1.49065 1.52339 0 3.46225 0C4.55758 0 5.60885 0.501008 6.295 1.28654C6.98116 0.501008 8.03242 0 9.12775 0C11.0666 0 12.59 1.49065 12.59 3.40191C12.59 5.73376 10.4497 7.64501 7.20778 10.5335L6.295 11.35Z"
+                                            fill="#CD4141"></path>
+                                    </svg>
+                                </div>
+                                <a
+                                    href="https://idigitalpreneur.com/dashboard-open-video/hindi/eyJpdiI6Inp0R0phY3dBRGtraVBhSzZjZ284WEE9PSIsInZhbHVlIjoiMllNUkJ3TERxVHl4RGZJSVlROTFPUT09IiwibWFjIjoiZjU5ZDM1ZDFkY2YyNWE5MjVlNTg5OGU1M2Y0OWYzYjg5ZWFlZmYyODgwN2NhZTMwYTdkNThmMzdjYWE5ZjE3MCIsInRhZyI6IiJ9">
+                                    <div class="single">
+                                        <div class="image">
+                                            <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/67ef84ab15254.jpg" alt="The Complete English Grammar Guide">
+                                        </div>
+
+                                        <div class="text">
+                                            <p> - Paarushma Sharma -</p>
+                                            <h5>The Complete English Grammar Guide</h5>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                                                                                                                            <div class="swiper-slide">
+                                <div class="favourites  favorite-btn "
+                                    id="favorite-btn-13" data-course-id="13"
+                                    data-user-id="580513">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                        viewBox="0 0 13 12" fill="none">
+                                        <path
+                                            d="M6.29308 0.983103C5.60554 0.350904 4.70561 2.93754e-05 3.77159 0C3.27722 0.000514711 2.78784 0.0987896 2.3316 0.289169C1.87536 0.479548 1.46127 0.758273 1.11317 1.1093C-0.371582 2.60037 -0.370951 4.93255 1.11443 6.41731L5.74095 11.0438C5.84822 11.2325 6.05519 11.3543 6.29308 11.3543C6.39076 11.3533 6.48685 11.3295 6.57364 11.2847C6.66044 11.2398 6.73551 11.1753 6.79283 11.0962L11.4717 6.41731C12.9571 4.93192 12.9571 2.60037 11.4705 1.10678C11.1225 0.756395 10.7088 0.478236 10.253 0.288295C9.79719 0.0983543 9.30835 0.000378354 8.81457 0C7.88057 0.000152677 6.98068 0.35101 6.29308 0.983103ZM10.5782 1.99902C11.5645 2.99033 11.5651 4.53881 10.5795 5.52507L6.29308 9.81147L2.00667 5.52507C1.02104 4.53881 1.02167 2.99033 2.00541 2.00154C2.48497 1.5245 3.11219 1.26201 3.77159 1.26201C4.43099 1.26201 5.05568 1.5245 5.53146 2.00028L5.84696 2.31578C5.90551 2.37443 5.97505 2.42096 6.0516 2.45271C6.12815 2.48445 6.21021 2.50079 6.29308 2.50079C6.37595 2.50079 6.45801 2.48445 6.53456 2.45271C6.61111 2.42096 6.68065 2.37443 6.7392 2.31578L7.0547 2.00028C8.00878 1.0481 9.62541 1.05062 10.5782 1.99902Z"
+                                            fill="white"></path>
+                                        <path
+                                            d="M6.295 11.35L5.38223 10.5335C2.1403 7.64501 0 5.73376 0 3.40191C0 1.49065 1.52339 0 3.46225 0C4.55758 0 5.60885 0.501008 6.295 1.28654C6.98116 0.501008 8.03242 0 9.12775 0C11.0666 0 12.59 1.49065 12.59 3.40191C12.59 5.73376 10.4497 7.64501 7.20778 10.5335L6.295 11.35Z"
+                                            fill="#CD4141"></path>
+                                    </svg>
+                                </div>
+                                <a
+                                    href="https://idigitalpreneur.com/dashboard-open-video/hindi/eyJpdiI6InRVcHJ6VjRlQ2MwR0lvMCtCZ2R5Unc9PSIsInZhbHVlIjoiSHpuMUNBZHBkb3VVVHI5eHlSVk41Zz09IiwibWFjIjoiYmEyY2E2MGYxN2E4MjhjNTJhNTBiZGI4MDBkYmNmNjVkOTJkNmM5MGEzOTM4YWIyMmQzNmY5NjM0M2RmMWNhZiIsInRhZyI6IiJ9">
+                                    <div class="single">
+                                        <div class="image">
+                                            <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/67ef87eec2e61.jpg" alt="Wondershare Filmora">
+                                        </div>
+
+                                        <div class="text">
+                                            <p> - IDigitalPreneur -</p>
+                                            <h5>Wondershare Filmora</h5>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                                                                                                                            <div class="swiper-slide">
+                                <div class="favourites  favorite-btn "
+                                    id="favorite-btn-7" data-course-id="7"
+                                    data-user-id="580513">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                        viewBox="0 0 13 12" fill="none">
+                                        <path
+                                            d="M6.29308 0.983103C5.60554 0.350904 4.70561 2.93754e-05 3.77159 0C3.27722 0.000514711 2.78784 0.0987896 2.3316 0.289169C1.87536 0.479548 1.46127 0.758273 1.11317 1.1093C-0.371582 2.60037 -0.370951 4.93255 1.11443 6.41731L5.74095 11.0438C5.84822 11.2325 6.05519 11.3543 6.29308 11.3543C6.39076 11.3533 6.48685 11.3295 6.57364 11.2847C6.66044 11.2398 6.73551 11.1753 6.79283 11.0962L11.4717 6.41731C12.9571 4.93192 12.9571 2.60037 11.4705 1.10678C11.1225 0.756395 10.7088 0.478236 10.253 0.288295C9.79719 0.0983543 9.30835 0.000378354 8.81457 0C7.88057 0.000152677 6.98068 0.35101 6.29308 0.983103ZM10.5782 1.99902C11.5645 2.99033 11.5651 4.53881 10.5795 5.52507L6.29308 9.81147L2.00667 5.52507C1.02104 4.53881 1.02167 2.99033 2.00541 2.00154C2.48497 1.5245 3.11219 1.26201 3.77159 1.26201C4.43099 1.26201 5.05568 1.5245 5.53146 2.00028L5.84696 2.31578C5.90551 2.37443 5.97505 2.42096 6.0516 2.45271C6.12815 2.48445 6.21021 2.50079 6.29308 2.50079C6.37595 2.50079 6.45801 2.48445 6.53456 2.45271C6.61111 2.42096 6.68065 2.37443 6.7392 2.31578L7.0547 2.00028C8.00878 1.0481 9.62541 1.05062 10.5782 1.99902Z"
+                                            fill="white"></path>
+                                        <path
+                                            d="M6.295 11.35L5.38223 10.5335C2.1403 7.64501 0 5.73376 0 3.40191C0 1.49065 1.52339 0 3.46225 0C4.55758 0 5.60885 0.501008 6.295 1.28654C6.98116 0.501008 8.03242 0 9.12775 0C11.0666 0 12.59 1.49065 12.59 3.40191C12.59 5.73376 10.4497 7.64501 7.20778 10.5335L6.295 11.35Z"
+                                            fill="#CD4141"></path>
+                                    </svg>
+                                </div>
+                                <a
+                                    href="https://idigitalpreneur.com/dashboard-open-video/hindi/eyJpdiI6Ii9uTTFyR25vRkxGbHEwMG9iRnJsQXc9PSIsInZhbHVlIjoiTDhYaFk0ZnQrV3pHcnIzaER1OXV6dz09IiwibWFjIjoiYzM0NDBiZjMzODI5MmE1OTM1M2I4MTNkZjNmMzE3YTE2ZmUwYjI4NzExZGQ1NDc4MjA3ODAzYTZlMmMyNDdkOSIsInRhZyI6IiJ9">
+                                    <div class="single">
+                                        <div class="image">
+                                            <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/67ef9569d3245.jpg" alt="Youtube Domination">
+                                        </div>
+
+                                        <div class="text">
+                                            <p> - Ashutosh Pratihast -</p>
+                                            <h5>Youtube Domination</h5>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                                                            </div>
+            </div>
+
+            
+
+            <div class="swiper trending_courses">
+                <div class="heading">
+                    <h2>Trending <span>Courses</span></h2>
+                    <a href="https://idigitalpreneur.com/dashboard-all-courses">View All</a>
+                </div>
+                <div class="swiper-wrapper">
+                                                                                                <div class="swiper-slide">
+                                <div class="single">
+                                    <div class="image">
+                                        <div class="thumbnail">
+                                            <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/69ddd0d919152.jpg"
+                                                alt="Mastery of Stock Market Course">
+                                        </div>
+                                                                                    <div class="locked">
+                                                <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/locked.svg" alt="locked" />
+                                            </div>
+                                                                                <div class="favourites favorite-btn "
+                                            id="favorite-btn-92"
+                                            data-course-id="92"
+                                            data-user-id="580513">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                                viewBox="0 0 13 12" fill="none">
+                                                <path
+                                                    d="M6.29308 0.983103C5.60554 0.350904 4.70561 2.93754e-05 3.77159 0C3.27722 0.000514711 2.78784 0.0987896 2.3316 0.289169C1.87536 0.479548 1.46127 0.758273 1.11317 1.1093C-0.371582 2.60037 -0.370951 4.93255 1.11443 6.41731L5.74095 11.0438C5.84822 11.2325 6.05519 11.3543 6.29308 11.3543C6.39076 11.3533 6.48685 11.3295 6.57364 11.2847C6.66044 11.2398 6.73551 11.1753 6.79283 11.0962L11.4717 6.41731C12.9571 4.93192 12.9571 2.60037 11.4705 1.10678C11.1225 0.756395 10.7088 0.478236 10.253 0.288295C9.79719 0.0983543 9.30835 0.000378354 8.81457 0C7.88057 0.000152677 6.98068 0.35101 6.29308 0.983103ZM10.5782 1.99902C11.5645 2.99033 11.5651 4.53881 10.5795 5.52507L6.29308 9.81147L2.00667 5.52507C1.02104 4.53881 1.02167 2.99033 2.00541 2.00154C2.48497 1.5245 3.11219 1.26201 3.77159 1.26201C4.43099 1.26201 5.05568 1.5245 5.53146 2.00028L5.84696 2.31578C5.90551 2.37443 5.97505 2.42096 6.0516 2.45271C6.12815 2.48445 6.21021 2.50079 6.29308 2.50079C6.37595 2.50079 6.45801 2.48445 6.53456 2.45271C6.61111 2.42096 6.68065 2.37443 6.7392 2.31578L7.0547 2.00028C8.00878 1.0481 9.62541 1.05062 10.5782 1.99902Z"
+                                                    fill="white"></path>
+                                                <path
+                                                    d="M6.295 11.35L5.38223 10.5335C2.1403 7.64501 0 5.73376 0 3.40191C0 1.49065 1.52339 0 3.46225 0C4.55758 0 5.60885 0.501008 6.295 1.28654C6.98116 0.501008 8.03242 0 9.12775 0C11.0666 0 12.59 1.49065 12.59 3.40191C12.59 5.73376 10.4497 7.64501 7.20778 10.5335L6.295 11.35Z"
+                                                    fill="#CD4141"></path>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="text">
+                                        <h6>14 Hours</h6>
+                                        <h4><span>Mastery of Stock Market Course</span></h4>
+                                                                                <p><p><span style="background-color:#ffffff;color:#283c50;">This comprehensive Mastery of Stock Market course...</p>
+                                        <div class="row">
+                                                                                            <a href="https://idigitalpreneur.com/choose-plan">Upgrade Plan</a>
+                                                                                        <div class="mentor">
+                                                <div class="mentorname">
+                                                    <p>Rajat Sharma</p>
+                                                    <p>Instructor</p>
+                                                </div>
+                                                <div class="mentorimage">
+                                                    <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/68d771932cdb7.jpg"
+                                                        alt="Rajat Sharma">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                                                                                        <div class="swiper-slide">
+                                <div class="single">
+                                    <div class="image">
+                                        <div class="thumbnail">
+                                            <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/69e5f768c3551.jpg"
+                                                alt="Print On Demand">
+                                        </div>
+                                                                                    <div class="locked">
+                                                <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/locked.svg" alt="locked" />
+                                            </div>
+                                                                                <div class="favourites favorite-btn "
+                                            id="favorite-btn-90"
+                                            data-course-id="90"
+                                            data-user-id="580513">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                                viewBox="0 0 13 12" fill="none">
+                                                <path
+                                                    d="M6.29308 0.983103C5.60554 0.350904 4.70561 2.93754e-05 3.77159 0C3.27722 0.000514711 2.78784 0.0987896 2.3316 0.289169C1.87536 0.479548 1.46127 0.758273 1.11317 1.1093C-0.371582 2.60037 -0.370951 4.93255 1.11443 6.41731L5.74095 11.0438C5.84822 11.2325 6.05519 11.3543 6.29308 11.3543C6.39076 11.3533 6.48685 11.3295 6.57364 11.2847C6.66044 11.2398 6.73551 11.1753 6.79283 11.0962L11.4717 6.41731C12.9571 4.93192 12.9571 2.60037 11.4705 1.10678C11.1225 0.756395 10.7088 0.478236 10.253 0.288295C9.79719 0.0983543 9.30835 0.000378354 8.81457 0C7.88057 0.000152677 6.98068 0.35101 6.29308 0.983103ZM10.5782 1.99902C11.5645 2.99033 11.5651 4.53881 10.5795 5.52507L6.29308 9.81147L2.00667 5.52507C1.02104 4.53881 1.02167 2.99033 2.00541 2.00154C2.48497 1.5245 3.11219 1.26201 3.77159 1.26201C4.43099 1.26201 5.05568 1.5245 5.53146 2.00028L5.84696 2.31578C5.90551 2.37443 5.97505 2.42096 6.0516 2.45271C6.12815 2.48445 6.21021 2.50079 6.29308 2.50079C6.37595 2.50079 6.45801 2.48445 6.53456 2.45271C6.61111 2.42096 6.68065 2.37443 6.7392 2.31578L7.0547 2.00028C8.00878 1.0481 9.62541 1.05062 10.5782 1.99902Z"
+                                                    fill="white"></path>
+                                                <path
+                                                    d="M6.295 11.35L5.38223 10.5335C2.1403 7.64501 0 5.73376 0 3.40191C0 1.49065 1.52339 0 3.46225 0C4.55758 0 5.60885 0.501008 6.295 1.28654C6.98116 0.501008 8.03242 0 9.12775 0C11.0666 0 12.59 1.49065 12.59 3.40191C12.59 5.73376 10.4497 7.64501 7.20778 10.5335L6.295 11.35Z"
+                                                    fill="#CD4141"></path>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="text">
+                                        <h6>4 Hours</h6>
+                                        <h4><span>Print On Demand</span></h4>
+                                                                                <p><p><span style="color:#434343;">This comprehensive course teaches you how to...</p>
+                                        <div class="row">
+                                                                                            <a href="https://idigitalpreneur.com/choose-plan">Upgrade Plan</a>
+                                                                                        <div class="mentor">
+                                                <div class="mentorname">
+                                                    <p>Danish Malik</p>
+                                                    <p>Instructor</p>
+                                                </div>
+                                                <div class="mentorimage">
+                                                    <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/688db28399d35.jpg"
+                                                        alt="Danish Malik">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                                                                                        <div class="swiper-slide">
+                                <div class="single">
+                                    <div class="image">
+                                        <div class="thumbnail">
+                                            <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/69e5f9999f1af.jpg"
+                                                alt="Python Decoded">
+                                        </div>
+                                                                                    <div class="locked">
+                                                <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/locked.svg" alt="locked" />
+                                            </div>
+                                                                                <div class="favourites favorite-btn "
+                                            id="favorite-btn-88"
+                                            data-course-id="88"
+                                            data-user-id="580513">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                                viewBox="0 0 13 12" fill="none">
+                                                <path
+                                                    d="M6.29308 0.983103C5.60554 0.350904 4.70561 2.93754e-05 3.77159 0C3.27722 0.000514711 2.78784 0.0987896 2.3316 0.289169C1.87536 0.479548 1.46127 0.758273 1.11317 1.1093C-0.371582 2.60037 -0.370951 4.93255 1.11443 6.41731L5.74095 11.0438C5.84822 11.2325 6.05519 11.3543 6.29308 11.3543C6.39076 11.3533 6.48685 11.3295 6.57364 11.2847C6.66044 11.2398 6.73551 11.1753 6.79283 11.0962L11.4717 6.41731C12.9571 4.93192 12.9571 2.60037 11.4705 1.10678C11.1225 0.756395 10.7088 0.478236 10.253 0.288295C9.79719 0.0983543 9.30835 0.000378354 8.81457 0C7.88057 0.000152677 6.98068 0.35101 6.29308 0.983103ZM10.5782 1.99902C11.5645 2.99033 11.5651 4.53881 10.5795 5.52507L6.29308 9.81147L2.00667 5.52507C1.02104 4.53881 1.02167 2.99033 2.00541 2.00154C2.48497 1.5245 3.11219 1.26201 3.77159 1.26201C4.43099 1.26201 5.05568 1.5245 5.53146 2.00028L5.84696 2.31578C5.90551 2.37443 5.97505 2.42096 6.0516 2.45271C6.12815 2.48445 6.21021 2.50079 6.29308 2.50079C6.37595 2.50079 6.45801 2.48445 6.53456 2.45271C6.61111 2.42096 6.68065 2.37443 6.7392 2.31578L7.0547 2.00028C8.00878 1.0481 9.62541 1.05062 10.5782 1.99902Z"
+                                                    fill="white"></path>
+                                                <path
+                                                    d="M6.295 11.35L5.38223 10.5335C2.1403 7.64501 0 5.73376 0 3.40191C0 1.49065 1.52339 0 3.46225 0C4.55758 0 5.60885 0.501008 6.295 1.28654C6.98116 0.501008 8.03242 0 9.12775 0C11.0666 0 12.59 1.49065 12.59 3.40191C12.59 5.73376 10.4497 7.64501 7.20778 10.5335L6.295 11.35Z"
+                                                    fill="#CD4141"></path>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="text">
+                                        <h6>19.78 Hours</h6>
+                                        <h4><span>Python Decoded</span></h4>
+                                                                                <p><p><span style="color:#434343;">The Python Decoded Course is your complete...</p>
+                                        <div class="row">
+                                                                                            <a href="https://idigitalpreneur.com/choose-plan">Upgrade Plan</a>
+                                                                                        <div class="mentor">
+                                                <div class="mentorname">
+                                                    <p>Anmol Punetha</p>
+                                                    <p>Instructor</p>
+                                                </div>
+                                                <div class="mentorimage">
+                                                    <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/688db1273a6ab.jpg"
+                                                        alt="Anmol Punetha">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                                                                                        <div class="swiper-slide">
+                                <div class="single">
+                                    <div class="image">
+                                        <div class="thumbnail">
+                                            <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/69e5f9ba46589.jpg"
+                                                alt="Premiere Pro Reloaded">
+                                        </div>
+                                                                                    <div class="locked">
+                                                <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/locked.svg" alt="locked" />
+                                            </div>
+                                                                                <div class="favourites favorite-btn "
+                                            id="favorite-btn-87"
+                                            data-course-id="87"
+                                            data-user-id="580513">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                                viewBox="0 0 13 12" fill="none">
+                                                <path
+                                                    d="M6.29308 0.983103C5.60554 0.350904 4.70561 2.93754e-05 3.77159 0C3.27722 0.000514711 2.78784 0.0987896 2.3316 0.289169C1.87536 0.479548 1.46127 0.758273 1.11317 1.1093C-0.371582 2.60037 -0.370951 4.93255 1.11443 6.41731L5.74095 11.0438C5.84822 11.2325 6.05519 11.3543 6.29308 11.3543C6.39076 11.3533 6.48685 11.3295 6.57364 11.2847C6.66044 11.2398 6.73551 11.1753 6.79283 11.0962L11.4717 6.41731C12.9571 4.93192 12.9571 2.60037 11.4705 1.10678C11.1225 0.756395 10.7088 0.478236 10.253 0.288295C9.79719 0.0983543 9.30835 0.000378354 8.81457 0C7.88057 0.000152677 6.98068 0.35101 6.29308 0.983103ZM10.5782 1.99902C11.5645 2.99033 11.5651 4.53881 10.5795 5.52507L6.29308 9.81147L2.00667 5.52507C1.02104 4.53881 1.02167 2.99033 2.00541 2.00154C2.48497 1.5245 3.11219 1.26201 3.77159 1.26201C4.43099 1.26201 5.05568 1.5245 5.53146 2.00028L5.84696 2.31578C5.90551 2.37443 5.97505 2.42096 6.0516 2.45271C6.12815 2.48445 6.21021 2.50079 6.29308 2.50079C6.37595 2.50079 6.45801 2.48445 6.53456 2.45271C6.61111 2.42096 6.68065 2.37443 6.7392 2.31578L7.0547 2.00028C8.00878 1.0481 9.62541 1.05062 10.5782 1.99902Z"
+                                                    fill="white"></path>
+                                                <path
+                                                    d="M6.295 11.35L5.38223 10.5335C2.1403 7.64501 0 5.73376 0 3.40191C0 1.49065 1.52339 0 3.46225 0C4.55758 0 5.60885 0.501008 6.295 1.28654C6.98116 0.501008 8.03242 0 9.12775 0C11.0666 0 12.59 1.49065 12.59 3.40191C12.59 5.73376 10.4497 7.64501 7.20778 10.5335L6.295 11.35Z"
+                                                    fill="#CD4141"></path>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="text">
+                                        <h6>11 Hours</h6>
+                                        <h4><span>Premiere Pro Reloaded</span></h4>
+                                                                                <p><p><span style="color:#434343;">This Course is your go-to guide for...</p>
+                                        <div class="row">
+                                                                                            <a href="https://idigitalpreneur.com/choose-plan">Upgrade Plan</a>
+                                                                                        <div class="mentor">
+                                                <div class="mentorname">
+                                                    <p>Shikhar Gupta</p>
+                                                    <p>Instructor</p>
+                                                </div>
+                                                <div class="mentorimage">
+                                                    <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/688db26a666e1.jpg"
+                                                        alt="Shikhar Gupta">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                                                                                        <div class="swiper-slide">
+                                <div class="single">
+                                    <div class="image">
+                                        <div class="thumbnail">
+                                            <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/69e5fa03c0687.jpg"
+                                                alt="VFX Magic with Unreal">
+                                        </div>
+                                                                                    <div class="locked">
+                                                <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/locked.svg" alt="locked" />
+                                            </div>
+                                                                                <div class="favourites favorite-btn "
+                                            id="favorite-btn-86"
+                                            data-course-id="86"
+                                            data-user-id="580513">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                                viewBox="0 0 13 12" fill="none">
+                                                <path
+                                                    d="M6.29308 0.983103C5.60554 0.350904 4.70561 2.93754e-05 3.77159 0C3.27722 0.000514711 2.78784 0.0987896 2.3316 0.289169C1.87536 0.479548 1.46127 0.758273 1.11317 1.1093C-0.371582 2.60037 -0.370951 4.93255 1.11443 6.41731L5.74095 11.0438C5.84822 11.2325 6.05519 11.3543 6.29308 11.3543C6.39076 11.3533 6.48685 11.3295 6.57364 11.2847C6.66044 11.2398 6.73551 11.1753 6.79283 11.0962L11.4717 6.41731C12.9571 4.93192 12.9571 2.60037 11.4705 1.10678C11.1225 0.756395 10.7088 0.478236 10.253 0.288295C9.79719 0.0983543 9.30835 0.000378354 8.81457 0C7.88057 0.000152677 6.98068 0.35101 6.29308 0.983103ZM10.5782 1.99902C11.5645 2.99033 11.5651 4.53881 10.5795 5.52507L6.29308 9.81147L2.00667 5.52507C1.02104 4.53881 1.02167 2.99033 2.00541 2.00154C2.48497 1.5245 3.11219 1.26201 3.77159 1.26201C4.43099 1.26201 5.05568 1.5245 5.53146 2.00028L5.84696 2.31578C5.90551 2.37443 5.97505 2.42096 6.0516 2.45271C6.12815 2.48445 6.21021 2.50079 6.29308 2.50079C6.37595 2.50079 6.45801 2.48445 6.53456 2.45271C6.61111 2.42096 6.68065 2.37443 6.7392 2.31578L7.0547 2.00028C8.00878 1.0481 9.62541 1.05062 10.5782 1.99902Z"
+                                                    fill="white"></path>
+                                                <path
+                                                    d="M6.295 11.35L5.38223 10.5335C2.1403 7.64501 0 5.73376 0 3.40191C0 1.49065 1.52339 0 3.46225 0C4.55758 0 5.60885 0.501008 6.295 1.28654C6.98116 0.501008 8.03242 0 9.12775 0C11.0666 0 12.59 1.49065 12.59 3.40191C12.59 5.73376 10.4497 7.64501 7.20778 10.5335L6.295 11.35Z"
+                                                    fill="#CD4141"></path>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="text">
+                                        <h6>11.21 Hours</h6>
+                                        <h4><span>VFX Magic with Unreal</span></h4>
+                                                                                <p><p><span style="color:#434343;">The VFX Magic with Unreal Course is...</p>
+                                        <div class="row">
+                                                                                            <a href="https://idigitalpreneur.com/choose-plan">Upgrade Plan</a>
+                                                                                        <div class="mentor">
+                                                <div class="mentorname">
+                                                    <p>Himanshu Rajput</p>
+                                                    <p>Instructor</p>
+                                                </div>
+                                                <div class="mentorimage">
+                                                    <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/688db15b6b91b.jpg"
+                                                        alt="Himanshu Rajput">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                            </div>
+            </div>
+
+            <div class="container container_paading">
+                <div class="houractivity_define">
+                    <div class="heading">
+                        <div class="text">
+                            <h5>Focus Times</h5>
+                            <p>When People Like You Learn</p>
+                        </div>
+                        <!-- <div class="dropdown">
+                            <button type="button" class="btn dropdown-toggle" data-bs-toggle="dropdown">Weekly</button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Link 1</a></li>
+                                <li><a class="dropdown-item" href="#">Link 2</a></li>
+                                <li><a class="dropdown-item" href="#">Link 3</a></li>
+                            </ul>
+                        </div> -->
+                    </div>
+                    <div class="chartdiv">
+                        <div id="activityChartB">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="watchingcourse">
+                <div class="heading">
+                    <h2>Courses<span> You are watching.</span></h2>
+                </div>
+                <div class="list">
+                                                                    <div class="single">
+                            <div class="image">
+                                <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/69f4768c2c317.jpg"
+                                    alt="Complete Guide to Freelancing (Kannada)">
+                            </div>
+                            <div class="text">
+                                <h4>Complete Guide to Freelancing (Kannada)</h4>
+                                
+                                <p>Tejas Girish (Instructor)</p>
+                            </div>
+                            <div class="action">
+                                <p>13%</p>
+                                <a
+                                    href="https://idigitalpreneur.com/dashboard-open-video/hindi/eyJpdiI6ImFwOCtPR00rQ1JrK1p1QWVrQTRTdVE9PSIsInZhbHVlIjoiejNWRkoxN2YvQVk2c0hidFd5eTBuZz09IiwibWFjIjoiZjg4YWFhMzVlZDYyZjQ3OTM0NDRlYmE4OWU2MDkxY2I2YmZkNzE4OGE3Zjg5YWRlZTc2NDdjMjY2ZTc5OWQ0ZCIsInRhZyI6IiJ9"><svg
+                                        xmlns="http://www.w3.org/2000/svg" width="10" height="12"
+                                        viewBox="0 0 10 12" fill="none">
+                                        <path
+                                            d="M3.07375 0.956026C1.7423 0.108739 0 1.06517 0 2.64335V9.35665C0 10.9348 1.7423 11.8913 3.07375 11.044L8.34849 7.68733C9.58349 6.90142 9.58349 5.09859 8.34849 4.31268L3.07375 0.956026Z"
+                                            fill="#D8F273" />
+                                    </svg></a>
+                            </div>
+                        </div>
+                                    </div>
+            </div>
+
+            <div class="note">
+                <div class="container container_paading">
+                    <div class="addnote">
+                        <div class="title">
+                            <h4>Today’s Skill Spark</h4>
+                            <!-- <a href="javascript:void(0)">Add</a> -->
+                        </div>
+                        <div class="notes">
+                            <textarea name="notes" id="note" placeholder="The more you learn, the less you depend" disabled></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="learn">
+                <div class="row">
+                    <div class="col-7">
+                        <div class="text">
+                            <h4>Learn.</h4>
+                            <h4>Implement.</h4>
+                            <h4>Grow.</h4>
+                        </div>
+                    </div>
+                    <div class="col-5">
+                        <div class="image">
+                             <!-- <img src="https://idigitalpreneur.com/public/userend/images/Saly-15.svg" alt="footer logo" /> -->
+                            <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/Saly-15.svg" alt="footer logo" />
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="footerlogo">
+                          <!-- <img src="https://idigitalpreneur.com/public/userend/images/footer_logo.svg" alt="footer logo" /> -->
+                    <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/footer_logo.svg" alt="footer logo" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Phone View Starts Ends -->
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
+    <script>
+        $(document).ready(function(){
+            $('.track-click').click(function(){
+                let webinar_id = $(this).data('webinar');
+                let type = $(this).data('type');
+
+                $.ajax({
+                    url: "https://idigitalpreneur.com/track-click",
+                    type: "POST",
+                    data: {
+                        _token: "fllZjE0kH7VOMxPBYNDlLaWfiTnkAO9jBHpvEbZI",
+                        webinar_id: webinar_id,
+                        type: type
+                    }
+                });
+            });
+        });
+    </script>
+
+    <script>
+        $(document).on('click', '.favorite-btn', function() {
+            var courseId = $(this).data('course-id');
+            var userId = $(this).data('user-id');
+            favoriteCourse(courseId, userId);
+        });
+
+        function favoriteCourse(courseId, userId) {
+            $.ajax({
+                url: "https://idigitalpreneur.com/post-favourite-courses",
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    course_id: courseId,
+                    users_id: userId,
+                    _token: "fllZjE0kH7VOMxPBYNDlLaWfiTnkAO9jBHpvEbZI"
+                },
+                success: function(response) {
+                    if (response.action === 'added') {
+                        $(`#favorite-btn-${courseId}`).addClass('added');
+                    } else if (response.action === 'removed') {
+                        $(`#favorite-btn-${courseId}`).removeClass('added');
+                    }
+                },
+                error: function(xhr) {
+                    // Error: Display error message
+                    const errorMsg = xhr.responseJSON?.error || 'Failed to favorite course';
+                    console.error('Error:', errorMsg);
+                    alert('Error: ' + errorMsg);
+                }
+            });
+        }
+    </script>
+
+        <script>
+        const courseDetailRoute = "https://idigitalpreneur.com/dashboard-open-video/:language/:course_id";
+        let debounceTimer;
+
+        $(document).ready(function() {
+            $('#courseSearchInput').on('keyup', function() {
+                clearTimeout(debounceTimer); // Clear existing timer
+
+                debounceTimer = setTimeout(function() {
+                    let query = $('#courseSearchInput').val(); // Fetch input value *after* delay
+
+                    if (query.length >= 2) {
+                        let suggestionBox = $('#searchSuggestions');
+
+                        // Show loading immediately
+                        suggestionBox.html('<div class="list-group-item disabled">Loading...</div>')
+                            .show();
+                        let startTime = new Date().getTime();
+
+                        $.ajax({
+                            url: 'https://idigitalpreneur.com/course-search-suggestions',
+                            type: 'GET',
+                            data: {
+                                query: query
+                            },
+                            success: function(data) {
+                                let elapsed = new Date().getTime() - startTime;
+                                let delay = Math.max(1000 - elapsed,
+                                0); // Optional: hold for at least 1 sec
+
+                                setTimeout(function() {
+                                    suggestionBox.empty();
+
+                                    if (data.length > 0) {
+                                        data.forEach(function(course) {
+                                            let language = 'hindi'; //
+
+                                            if (course.english == 1)
+                                                language = 'english';
+                                            else if (course.tamil == 1)
+                                                language = 'tamil';
+                                            else if(course.telugu == 1)
+                                                language = 'telugu';
+                                            else if(course.kannada == 1)
+                                                language = 'kannada';
+                                            const courseUrl =
+                                                courseDetailRoute
+                                                .replace(':language',
+                                                    language)
+                                                .replace(':course_id',
+                                                    course.id);
+
+                                            suggestionBox.append(
+                                                `<a href="${courseUrl}" class="list-group-item list-group-item-action">${course.title}</a>`
+                                            );
+                                        });
+                                    } else {
+                                        suggestionBox.append(
+                                            '<div class="list-group-item disabled">No results found</div>'
+                                            );
+                                    }
+                                }, delay);
+                            },
+                            error: function() {
+                                suggestionBox.html(
+                                    '<div class="list-group-item disabled">Error loading results</div>'
+                                    );
+                            }
+                        });
+                    } else {
+                        $('#searchSuggestions').empty().hide();
+                    }
+                }, 300); // Delay of 300ms
+            });
+
+            // Hide dropdown when clicking outside
+            $(document).on('click', function(e) {
+                if (!$(e.target).closest('#courseSearchInput, #searchSuggestions').length) {
+                    $('#searchSuggestions').hide();
+                }
+            });
+        });
+    </script>
+
+
+    <script>
+        const values = [1548,1687,1807,2552,2668,3635,5304];
+        const labels = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+
+        // Get the max value to highlight
+        const maxValue = Math.max(...values);
+
+        let maxHighlighted = false;
+        const dynamicColors = values.map(val => {
+            if (Number(val) === Number(maxValue) && !maxHighlighted) {
+                maxHighlighted = true;
+                return '#D8F273'; // highlight only first highest
+            }
+            return '#1F1E30'; // default color
+        });
+
+        var options = {
+            series: [{
+                name: 'Learners',
+                data: values
+            }],
+            chart: {
+                height: "auto",
+                width: "100%",
+                type: 'bar',
+                toolbar: {
+                    show: false // This hides the toolbar toggle button
+                },
+            },
+            plotOptions: {
+                bar: {
+                    borderRadius: 4,
+                    distributed: true,
+                    dataLabels: {
+                        position: 'top', // top, center, bottom
+                    }
+                }
+            },
+            colors: dynamicColors,
+            dataLabels: {
+                enabled: false,
+                formatter: function(val) {
+                    return val;
+                },
+                offsetY: -20,
+                style: {
+                    fontSize: '0.7vw',
+                    colors: ["#304758"]
+                }
+            },
+
+            xaxis: {
+                categories: labels,
+                position: 'bottom',
+                axisBorder: {
+                    show: false
+                },
+                axisTicks: {
+                    show: false
+                },
+                labels: {
+                    style: {
+                        fontSize: '0.9vw', // Change font size
+                        color: 'rgba(22, 26, 65, 0.79)', // Set color (RGBA)
+                        textAlign: 'center', // Center align the text
+                        fontFamily: 'Lato', // Use Lato font
+                        fontStyle: 'normal', // Set font style to normal
+                        fontWeight: '700', // Set font weight to bold
+                        lineHeight: '120%', // Set line height to normal
+                    }
+                },
+                crosshairs: {
+                    fill: {
+                        type: 'gradient',
+                        gradient: {
+                            colorFrom: '#D8E3F0',
+                            colorTo: '#BED1E6',
+                            stops: [0, 100],
+                            opacityFrom: 0.4,
+                            opacityTo: 0.5,
+                        }
+                    }
+                },
+                tooltip: {
+                    enabled: true,
+                }
+            },
+            legend: {
+                show: false // 👈 Hides the legend
+            },
+            yaxis: {
+                axisBorder: {
+                    show: false
+                },
+                axisTicks: {
+                    show: false,
+                },
+                labels: {
+                    show: false,
+                    formatter: function(val) {
+                        return val;
+                    }
+                }
+
+            },
+            grid: {
+                show: false // This removes the background lines
+            },
+
+            responsive: [{
+                breakpoint: 768,
+                options: {
+                    xaxis: {
+                        labels: {
+                            style: {
+                                fontSize: '3vw' // Increase font size on mobile
+                            }
+                        }
+                    },
+                    dataLabels: {
+                        style: {
+                            fontSize: '2vw'
+                        }
+                    }
+                }
+            }]
+        };
+
+        var chart = new ApexCharts(document.querySelector("#activityChart"), options);
+        var chartB = new ApexCharts(document.querySelector("#activityChartB"), options);
+        chart.render();
+        chartB.render();
+
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+<script
+    src="https://cdn.jsdelivr.net/npm/@splidejs/splide-extension-auto-scroll@0.5.3/dist/js/splide-extension-auto-scroll.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.0.0/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/js/all.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/cropperjs@1.5.13/dist/cropper.min.js"></script>
+
+
+
+<!-- <script>
+    var options = {
+        series: [44, 66],
+        chart: {
+            type: 'donut',
+        },
+        responsive: [{
+            breakpoint: 480,
+            options: {
+                chart: {
+                    width: 200
+                },
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }]
+    };
+
+    var chart = new ApexCharts(document.querySelector("#piechart"), options);
+    chart.render();
+    
+</script> -->
+<!-- <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize coursesslider
+        const abc = new Splide('.coursesslider', {
+            type: 'loop',
+            drag: 'free',
+            focus: 'center',
+            autoWidth: true,
+            gap: '17.95px',
+            arrows: false, // Hide arrows
+            pagination: false, // Hide pagination
+            autoScroll: {
+                speed: 1,
+            },
+        }).mount(window.splide.Extensions);
+
+        // Initialize trendingcoursesslider
+        const abcd = new Splide('.trendingcoursesslider', {
+            type: 'loop',
+            drag: 'free',
+            focus: 'center',
+            autoWidth: true,
+            gap: '17.95px',
+            arrows: false, // Hide arrows
+            pagination: false, // Hide pagination
+            autoScroll: {
+                speed: 1,
+            },
+        }).mount(window.splide.Extensions);
+    });
+
+
+    let favourites = document.querySelectorAll('.favourites');
+    favourites.forEach((favourite) => {
+        favourite.addEventListener('click', () => {
+            favourite.classList.toggle('added');
+        })
+    })
+</script> -->
+
+
+
+<!-- Loading Script -->
+<!-- <script>
+    // Get the loading screen and percentage element
+    const splashscreen = document.getElementById('splashscreen');
+    const progressbar = document.getElementById('progressbar');
+
+    // Simulate loading progress (for demo purposes)
+    let progress = 0;
+    const updateProgress = () => {
+        if (progress < 100) {
+            progress++;
+            progressbar.style.width = `${progress}%`;
+            requestAnimationFrame(updateProgress);
+        } else {
+            // Hide the loading screen and show the content
+            splashscreen.style.display = 'none';
+            document.getElementById('content').style.display = 'block';
+        }
+    };
+
+    // Start updating the loading progress
+    window.addEventListener('DOMContentLoaded', () => {
+        requestAnimationFrame(updateProgress);
+    });
+</script> -->
+<!-- Loading Script -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdn.jsdelivr.net/gh/tomik23/circular-progress-bar@latest/docs/circularProgressBar.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.2.0/highlight.min.js"></script>
+<script src="https://idigitalpreneur.com/public/userend/script/script.js"></script>
+
+
+<script>
+    var swiper = new Swiper(".swiper-container", {
+        slidesPerView: 3, // Default desktop view me 3 slides dikhegi
+        spaceBetween: 10,
+        loop: false,
+        breakpoints: {
+            768: {
+                slidesPerView: 2.3, // Tablet view me 2 slides
+            },
+            300: {
+                slidesPerView: 2.3, // Mobile view me sirf 1 slide
+            },
+        },
+    });
+
+    var swiper2 = new Swiper(".trending_courses", {
+        slidesPerView: 3, // Default desktop
+        spaceBetween: 10,
+        loop: false,
+        breakpoints: {
+            768: {
+                slidesPerView: 2.3,
+            },
+            300: {
+                slidesPerView: 1.2, // Mobile view me sirf 1 slide
+            },
+        },
+    });
+</script>
+
+</body>
+
+</html>

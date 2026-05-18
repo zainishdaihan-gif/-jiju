@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base href="https://idigitalpreneur.com/">
+      <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+          <title>IDIGITALPRENEUR Login - Access Your Dashboard</title>
+          <meta name="theme-color" content="#141c25" />
+          <meta name="description" content="Sign in to your IDIGITALPRENEUR account to access exclusive courses, live trainings, and resources. Enhance your digital skills and track your learning progress.">
+            <meta name="keywords" content="IDIGITALPRENEUR login, member access, digital learning dashboard, online courses, skill development, e-learning platform, student portal, user sign-in">
+              <meta name="viewport" content="width=device-width, initial-scale=1">
+                <link rel="icon" type="image/x-icon" href="https://idpdefault.s3.ap-south-1.amazonaws.com/68a2c106bafa7.jpg">
+                  <!-- bootstrap -->
+                  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+                    <!-- font-awesome -->
+                    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+                      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/fontawesome.min.css">
+                        <!-- swiper slider -->
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css" />
+                        <!-- owl carousel -->
+                        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+                          <link rel="stylesheet"
+                            href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+                            <!-- fonts -->
+                            <link rel="preconnect" href="https://fonts.googleapis.com">
+                              <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+                                <link
+                                  href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+                                  rel="stylesheet">
+                                  <link rel="stylesheet prefetch" href="https://idigitalpreneur.com/public/font/font.css?v=1739506342">
+                                    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+                                      <!-- animate -->
+                                      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+                                      <!-- main css -->
+                                      <link rel="stylesheet" href="https://idigitalpreneur.com/public/css/style.css?v=1774504688">
+                                        <link rel="stylesheet" href="https://idigitalpreneur.com/public/css/responsive.css?v=1772449624">
+                                          <link rel="stylesheet" href="https://idigitalpreneur.com/public/mainfront/css/style.css?v=1772430020" media="(min-width: 991px)">
+                                            <link rel="stylesheet" href="https://idigitalpreneur.com/public/mainfront/css/trip.css?v=1772451555">
+                                              <link rel="stylesheet" href="https://idigitalpreneur.com/public/mainfront/css/responsive.css?v=1772448860" media="(max-width: 991px)">
+                                              </head>
+                                              <body>
+                                                <!-- header -->
+                                                <header class="header position-fixed w-100">
+                                                  <div class="container">
+                                                    <div class="phonenavigation d-lg-none d-flex">
+                                                      <div class="logo">
+                                                        <a href="https://idigitalpreneur.com">
+                                                          <img src="https://idigitalpreneur.com/public/img/idp-colored-logo_.png" alt="logo">
+                                                          </a>
+                                                        </div>
+                                                        <div class="languages">
+                                                          <div class="dropdown contry_sel">
+                                                            <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButtonB"
+                                                              data-bs-toggle="dropdown" aria-expanded="false">
+                                                              ₹ IND
+                                                            </button>
+                                                            <ul class="dropdown-menu dropdown-menu-dark">
+                                                              <li>
+                                                                <a class="dropdown-item" href="https://idigitalpreneur.com/set-country/IN" onclick="location.href=this.href">₹ IND</a>
+                                                              </li>
+                                                              <li>
+                                                                <a class="dropdown-item" href="https://idigitalpreneur.com/set-country/USD" onclick="location.href=this.href">$ USD</a>
+                                                              </li>
+                                                            </ul>
+                                                          </div>
+                                                        </div>
+                                                        <div class="navbutton">
+                                                          <button id="navbutton" type="button" class="btn">
+                                                            <img src="https://idigitalpreneur.com/public/img/hamburger.svg"
+                                                              alt="hamburger" />
+                                                            </button>
+                                                          </div>
+                                                        </div>
+                                                        <div class="sidenavlink d-lg-none d-block">
+                                                          <div class="menuLogo">
+                                                            <a href="https://idigitalpreneur.com">
+                                                              <img src="https://idigitalpreneur.com/public/img/idp-colored-logo_.png" alt="logo">
+                                                              </a>
+                                                            </div>
+                                                            <hr class="line_color mb_30">
+                                                              <div class="navlink">
+                                                                <ul>
+                                                                  <li>
+                                                                    <a href="https://idigitalpreneur.com" class="active">
+                                                                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                                                        viewBox="0 0 20 20" fill="none">
+                                                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                                                          d="M9.99984 2.23145C9.23845 2.23145 8.49162 2.44007 7.84046 2.83466L3.6738 5.35966C3.06108 5.73095 2.55444 6.25397 2.20282 6.87819C1.85121 7.50241 1.66649 8.20675 1.6665 8.92318V14.1665C1.6665 15.2716 2.10549 16.3314 2.88689 17.1128C3.66829 17.8942 4.7281 18.3332 5.83317 18.3332H14.1665C15.2716 18.3332 16.3314 17.8942 17.1128 17.1128C17.8942 16.3314 18.3332 15.2716 18.3332 14.1665V8.92235C18.333 8.20608 18.1482 7.50176 17.7966 6.87774C17.445 6.25372 16.9385 5.73087 16.3259 5.35966L12.1592 2.83466C11.5081 2.44008 10.7612 2.23145 9.99984 2.23145ZM8.70422 4.26003C9.09491 4.02328 9.54301 3.89811 9.99984 3.89811C10.4567 3.89811 10.9048 4.02328 11.2954 4.26003L15.4621 6.78503C15.8297 7.00776 16.1336 7.32147 16.3446 7.69589C16.5555 8.07025 16.6664 8.49266 16.6665 8.92235V14.1665C16.6665 14.8296 16.4031 15.4654 15.9343 15.9343C15.4654 16.4031 14.8295 16.6665 14.1665 16.6665H13.3332V14.1665C13.3332 13.2825 12.982 12.4346 12.3569 11.8095C11.7317 11.1844 10.8839 10.8332 9.99984 10.8332C9.11578 10.8332 8.26793 11.1844 7.64281 11.8095C7.01769 12.4346 6.6665 13.2825 6.6665 14.1665V16.6665H5.83317C5.17013 16.6665 4.53424 16.4031 4.0654 15.9343C3.59656 15.4654 3.33317 14.8296 3.33317 14.1665V8.92318C3.33316 8.49332 3.44399 8.07069 3.65496 7.69616C3.86593 7.32163 4.16991 7.00782 4.53755 6.78504L8.70422 4.26003ZM11.1783 12.988C11.4909 13.3006 11.6665 13.7245 11.6665 14.1665V16.6665H8.33317V14.1665C8.33317 13.7245 8.50876 13.3006 8.82132 12.988C9.13388 12.6754 9.55781 12.4999 9.99984 12.4999C10.4419 12.4999 10.8658 12.6754 11.1783 12.988Z"
+                                                                          fill="white" />
+                                                                        </svg>
+                                                                        <p>Home</p>
+                                                                      </a>
+                                                                    </li>
+                                                                    <li>
+                                                                      <a href="https://idigitalpreneur.com/courses">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                                                          viewBox="0 0 20 20" fill="none">
+                                                                          <path
+                                                                            d="M6.66667 7.49992C6.20643 7.49992 5.83333 7.87302 5.83333 8.33325C5.83333 8.79349 6.20643 9.16659 6.66667 9.16659H13.3333C13.7936 9.16659 14.1667 8.79349 14.1667 8.33325C14.1667 7.87302 13.7936 7.49992 13.3333 7.49992H6.66667Z"
+                                                                            fill="white" />
+                                                                            <path
+                                                                              d="M6.66667 10.8333C6.20643 10.8333 5.83333 11.2063 5.83333 11.6666C5.83333 12.1268 6.20643 12.4999 6.66667 12.4999H10C10.4602 12.4999 10.8333 12.1268 10.8333 11.6666C10.8333 11.2063 10.4602 10.8333 10 10.8333H6.66667Z"
+                                                                              fill="white" />
+                                                                              <path
+                                                                                d="M6.66667 14.1666C6.20643 14.1666 5.83333 14.5397 5.83333 14.9999C5.83333 15.4602 6.20643 15.8333 6.66667 15.8333H13.3333C13.7936 15.8333 14.1667 15.4602 14.1667 14.9999C14.1667 14.5397 13.7936 14.1666 13.3333 14.1666H6.66667Z"
+                                                                                fill="white" />
+                                                                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                                                                  d="M17.399 4.28124C17.3319 4.11893 17.2335 3.97147 17.1093 3.84733L14.4863 1.22436C14.2365 0.974244 13.8976 0.833563 13.5441 0.833252H3.83333C3.47971 0.833252 3.14057 0.973728 2.89052 1.22378C2.64048 1.47382 2.5 1.81296 2.5 2.16659V17.8333C2.5 18.0083 2.53449 18.1817 2.60149 18.3435C2.6685 18.5053 2.76671 18.6522 2.89052 18.7761C3.01433 18.8999 3.16132 18.9981 3.32309 19.0651C3.48486 19.1321 3.65824 19.1666 3.83333 19.1666H16.1667C16.3418 19.1666 16.5151 19.1321 16.6769 19.0651C16.8387 18.9981 16.9857 18.8999 17.1095 18.7761C17.2333 18.6523 17.3315 18.5053 17.3985 18.3435C17.4655 18.1817 17.5 18.0083 17.5 17.8333V4.79184L16.6667 4.79159L17.5 4.79363L17.5 4.79184C17.5002 4.61666 17.4659 4.44315 17.399 4.28124ZM12.5 4.58325C12.5 5.27361 13.0596 5.83325 13.75 5.83325H15.8333V17.4999H4.16667V2.49992H12.5V4.58325ZM15.0715 4.16659L14.1667 3.26176V4.16659H15.0715Z"
+                                                                                  fill="white" />
+                                                                                </svg>
+                                                                                <p>Courses</p>
+                                                                              </a>
+                                                                            </li>
+                                                                            <li class="dropdown slide_drop">
+                                                                              <div class="position-relative">
+                                                                                <a href="#collapseExample" data-bs-toggle="collapse" role="button"
+                                                                                  aria-expanded="false" aria-controls="collapseExample">
+                                                                                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                                                                    viewBox="0 0 20 20" fill="none">
+                                                                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                                                                      d="M12.9998 1.66675C12.6462 1.66675 12.3071 1.80722 12.057 2.05727C11.807 2.30732 11.6665 2.64646 11.6665 3.00008V6.66675H7.99984C7.64622 6.66675 7.30708 6.80722 7.05703 7.05727C6.80698 7.30732 6.6665 7.64646 6.6665 8.00008V12.5001H2.99984C2.64622 12.5001 2.30708 12.6406 2.05703 12.8906C1.80698 13.1407 1.6665 13.4798 1.6665 13.8334V17.0001C1.6665 17.3537 1.80698 17.6928 2.05703 17.9429C2.30708 18.1929 2.64622 18.3334 2.99984 18.3334H16.9998C17.3535 18.3334 17.6926 18.1929 17.9426 17.9429C18.1927 17.6928 18.3332 17.3537 18.3332 17.0001V3.00008C18.3332 2.64646 18.1927 2.30732 17.9426 2.05727C17.6926 1.80722 17.3535 1.66675 16.9998 1.66675H12.9998ZM8.33317 8.33341H11.6665V16.6667H8.33317V8.33341ZM16.6665 16.6667H13.3332V3.33341H16.6665V16.6667ZM6.6665 14.1667V16.6667H3.33317V14.1667H6.6665Z"
+                                                                                      fill="white" />
+                                                                                    </svg>
+                                                                                    <p>Packages</p>
+                                                                                    <i class="fas fa-chevron-down">
+                                                                                    </i>
+                                                                                  </a>
+                                                                                </div>
+                                                                              </li>
+                                                                            </ul>
+                                                                            <ul class="collapse slide_menu" id="collapseExample">
+                                                                              <li>
+                                                                                <a class="dropdown-item" href="https://idigitalpreneur.com/package-details/pro">Pro</a>
+                                                                              </li>
+                                                                              <li>
+                                                                                <a class="dropdown-item active" href="https://idigitalpreneur.com/package-details/supreme">Supreme</a>
+                                                                              </li>
+                                                                              <li>
+                                                                                <a class="dropdown-item" href="https://idigitalpreneur.com/package-details/premium">Premium</a>
+                                                                              </li>
+                                                                              <li>
+                                                                                <a class="dropdown-item" href="https://idigitalpreneur.com/package-details/premium-plus">Premium Plus</a>
+                                                                              </li>
+                                                                            </ul>
+                                                                          </div>
+                                                                          <hr class="line_color">
+                                                                            <div class="signinbutton">
+                                                                              <ul>
+                                                                                <li>
+                                                                                  <a href="https://idigitalpreneur.com/login">
+                                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                                                                      viewBox="0 0 20 20" fill="none">
+                                                                                      <path
+                                                                                        d="M5.8335 1.66675C5.17045 1.66675 4.53457 1.93014 4.06573 2.39898C3.59689 2.86782 3.3335 3.50371 3.3335 4.16675V15.8334C3.3335 16.4965 3.59689 17.1323 4.06573 17.6012C4.53457 18.07 5.17045 18.3334 5.8335 18.3334H14.1668C14.8299 18.3334 15.4658 18.07 15.9346 17.6012C16.4034 17.1323 16.6668 16.4965 16.6668 15.8334V15.0001C16.6668 14.5398 16.2937 14.1667 15.8335 14.1667C15.3733 14.1667 15.0002 14.5398 15.0002 15.0001V15.8334C15.0002 16.0544 14.9124 16.2664 14.7561 16.4227C14.5998 16.579 14.3878 16.6667 14.1668 16.6667H5.8335C5.61248 16.6667 5.40052 16.579 5.24424 16.4227C5.08796 16.2664 5.00016 16.0544 5.00016 15.8334V4.16675C5.00016 3.94573 5.08796 3.73377 5.24424 3.57749C5.40052 3.42121 5.61248 3.33341 5.8335 3.33341H14.1668C14.3878 3.33341 14.5998 3.42121 14.7561 3.57749C14.9124 3.73377 15.0002 3.94573 15.0002 4.16675V5.00008C15.0002 5.46032 15.3733 5.83341 15.8335 5.83341C16.2937 5.83341 16.6668 5.46032 16.6668 5.00008V4.16675C16.6668 3.50371 16.4034 2.86782 15.9346 2.39898C15.4658 1.93014 14.8299 1.66675 14.1668 1.66675H5.8335Z"
+                                                                                        fill="white" />
+                                                                                        <path
+                                                                                          d="M13.9228 6.91083C13.5973 6.58539 13.0697 6.58539 12.7442 6.91083C12.4188 7.23626 12.4188 7.7639 12.7442 8.08934L13.8217 9.16675H10.0002C9.53993 9.16675 9.16683 9.53984 9.16683 10.0001C9.16683 10.4603 9.53993 10.8334 10.0002 10.8334H13.8217L12.7442 11.9108C12.4188 12.2363 12.4188 12.7639 12.7442 13.0893C13.0697 13.4148 13.5973 13.4148 13.9228 13.0893L16.4228 10.5893C16.7482 10.2639 16.7482 9.73626 16.4228 9.41083L13.9228 6.91083Z"
+                                                                                          fill="white" />
+                                                                                        </svg>
+                                                                                        <p>Login / Sign Up</p>
+                                                                                      </a>
+                                                                                    </li>
+                                                                                  </ul>
+                                                                                  <!-- <a href="javascript:void(0)">
+                                                                                  <img src="https://idigitalpreneur.com/public/img/signin.svg" alt="Icon" />
+                                                                                  Sign In
+                                                                                </a> -->
+                                                                              </div>
+                                                                            </div>
+                                                                            <nav class="navbar navbar-expand-lg d-lg-flex d-none">
+                                                                              <a class="navbar-brand me-auto" href="https://idigitalpreneur.com">
+                                                                                <img src="https://idigitalpreneur.com/public/img/idp-colored-logo_.png"
+                                                                                  alt="logo" style="width: 243px;">
+                                                                                </a>
+                                                                                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                                                                                  data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                                                                                  aria-expanded="false" aria-label="Toggle navigation">
+                                                                                  <span class="navbar-toggler-icon">
+                                                                                  </span>
+                                                                                </button>
+                                                                                <div class="collapse navbar-collapse justify-content-end" id="navbarTogglerDemo02">
+                                                                                  <ul class="navbar-nav mb-2 mb-lg-0">
+                                                                                    <li class="nav-item">
+                                                                                      <a class="nav-link" aria-current="page" href="https://idigitalpreneur.com">Home</a>
+                                                                                    </li>
+                                                                                    <li class="nav-item">
+                                                                                      <a class="nav-link active" href="https://idigitalpreneur.com/courses">Courses</a>
+                                                                                    </li>
+                                                                                    <li class="nav-item">
+                                                                                      <a class="nav-link dropdown-toggle " data-bs-toggle="dropdown"
+                                                                                        href="javascript:void(0)">Packages</a>
+                                                                                        <ul class="dropdown-menu head_drop">
+                                                                                          <!-- <li>
+                                                                                          <a class="dropdown-item" href="https://idigitalpreneur.com/package-details/standard">Standard</a>
+                                                                                        </li>
+                                                                                        <li>
+                                                                                          <a class="dropdown-item" href="https://idigitalpreneur.com/package-details/elite">Elite</a>
+                                                                                        </li> -->
+                                                                                        <li>
+                                                                                          <a class="dropdown-item" href="https://idigitalpreneur.com/package-details/pro">Pro</a>
+                                                                                        </li>
+                                                                                        <li>
+                                                                                          <a class="dropdown-item" href="https://idigitalpreneur.com/package-details/supreme">Supreme</a>
+                                                                                        </li>
+                                                                                        <li>
+                                                                                          <a class="dropdown-item" href="https://idigitalpreneur.com/package-details/premium">Premium</a>
+                                                                                        </li>
+                                                                                        <li>
+                                                                                          <a class="dropdown-item" href="https://idigitalpreneur.com/package-details/premium-plus">Premium Plus</a>
+                                                                                        </li>
+                                                                                      </ul>
+                                                                                    </li>
+                                                                                    <!-- <li class="nav-item me-0">
+                                                                                    <a class="nav-link" href="#">About Us</a>
+                                                                                  </li> -->
+                                                                                  <li>
+                                                                                    <a href="https://idigitalpreneur.com/login" class="btn btn_login_si"> Log In/Sign Up</a>
+                                                                                  </li>
+                                                                                  <li class="nav-item me-0">
+                                                                                    <div class="dropdown contry_sel">
+                                                                                      <button class="btn btn-secondary dropdown-toggle" type="button"
+                                                                                        id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+                                                                                        ₹ IND
+                                                                                      </button>
+                                                                                      <ul class="dropdown-menu dropdown-menu-dark">
+                                                                                        <li>
+                                                                                          <a class="dropdown-item  active "
+                                                                                            href="https://idigitalpreneur.com/set-country/IN" onclick="location.href=this.href">
+                                                                                            ₹ IND
+                                                                                          </a>
+                                                                                        </li>
+                                                                                        <li>
+                                                                                          <a class="dropdown-item "
+                                                                                            href="https://idigitalpreneur.com/set-country/USD" onclick="location.href=this.href">
+                                                                                            $ USD
+                                                                                          </a>
+                                                                                        </li>
+                                                                                      </ul>
+                                                                                    </div>
+                                                                                  </li>
+                                                                                </ul>
+                                                                              </div>
+                                                                            </nav>
+                                                                          </div>
+                                                                        </header>
+                                                                        <!-- header end -->
+                                                                        <!-- Phone Bottom Navigation -->
+                                                                        <section class="bottomnavigation d-none">
+                                                                          <!-- Start Courses -->
+                                                                          <section class="courses">
+                                                                            <div class="container p-0">
+                                                                              <div class="swiper coursesSwiper coursesSwiperheader">
+                                                                                <div class="swiper-wrapper">
+                                                                                  <div class="swiper-slide">
+                                                                                    <a href="https://idigitalpreneur.com/package-details/pro"
+                                                                                      class="single">
+                                                                                      <div class="bg">
+                                                                                        <svg width="364" height="552" viewBox="0 0 364 552" fill="none"
+                                                                                          xmlns="http://www.w3.org/2000/svg">
+                                                                                          <path
+                                                                                            d="M19.7891 1.5H339.933C350.304 1.5 358.715 9.90453 358.722 20.2764L358.986 412.232C358.993 422.614 350.58 431.034 340.198 431.034H284.941C263.83 431.034 246.787 448.283 247.041 469.394L247.788 531.485C247.914 541.95 239.465 550.5 229 550.5H19.7891C9.41226 550.5 1 542.088 1 531.711V20.2891L1.00586 19.8037C1.26319 9.65113 9.57447 1.5 19.7891 1.5Z"
+                                                                                            fill="#22232E" stroke="url(#paint0_linear_1699_16975)"
+                                                                                            stroke-width="2" />
+                                                                                            <rect x="0.534834" y="0.534834" width="105.93" height="106.93"
+                                                                                              rx="29.9507"
+                                                                                              transform="matrix(-3.51558e-08 1 1 5.4349e-08 256 444.5)"
+                                                                                              fill="#22232E" />
+                                                                                              <rect x="0.534834" y="0.534834" width="105.93" height="106.93"
+                                                                                                rx="29.9507"
+                                                                                                transform="matrix(-3.51558e-08 1 1 5.4349e-08 256 444.5)"
+                                                                                                stroke="white" stroke-width="1.06967" />
+                                                                                                <path d="M301.978 489.978L318.023 506.023" stroke="#A9DFD8"
+                                                                                                  stroke-width="2.13934" stroke-linecap="round"
+                                                                                                  stroke-linejoin="round" />
+                                                                                                  <path d="M301.978 506.023L318.023 506.023L318.023 489.978" stroke="#A9DFD8"
+                                                                                                    stroke-width="2.13934" stroke-linecap="round"
+                                                                                                    stroke-linejoin="round" />
+                                                                                                    <defs>
+                                                                                                      <linearGradient id="paint0_linear_1699_16975" x1="179.854"
+                                                                                                        y1="0.5" x2="179.854" y2="551.5"
+                                                                                                        gradientUnits="userSpaceOnUse">
+                                                                                                        <stop stop-color="#22232E" />
+                                                                                                        <stop offset="1" stop-color="#A9DFD8" />
+                                                                                                      </linearGradient>
+                                                                                                    </defs>
+                                                                                                  </svg>
+                                                                                                </div>
+                                                                                                <div class="image">
+                                                                                                  <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/_pro.png" alt="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/_pro.png" />
+                                                                                                </div>
+                                                                                                <div class="title">
+                                                                                                  <h3>Pro</h3>
+                                                                                                  <p> Master essential skills like digital marketing, copywriting, Facebook ads, and content creation. Unlock lifetime access, certification, and community support to grow, earn, and thrive confidently.</p>
+                                                                                                  <button type="button">Buy Now</button>
+                                                                                                </div>
+                                                                                              </a>
+                                                                                            </div>
+                                                                                            <div class="swiper-slide">
+                                                                                              <a href="https://idigitalpreneur.com/package-details/supreme"
+                                                                                                class="single">
+                                                                                                <div class="bg">
+                                                                                                  <svg width="364" height="552" viewBox="0 0 364 552" fill="none"
+                                                                                                    xmlns="http://www.w3.org/2000/svg">
+                                                                                                    <path
+                                                                                                      d="M19.7891 1.5H339.933C350.304 1.5 358.715 9.90453 358.722 20.2764L358.986 412.232C358.993 422.614 350.58 431.034 340.198 431.034H284.941C263.83 431.034 246.787 448.283 247.041 469.394L247.788 531.485C247.914 541.95 239.465 550.5 229 550.5H19.7891C9.41226 550.5 1 542.088 1 531.711V20.2891L1.00586 19.8037C1.26319 9.65113 9.57447 1.5 19.7891 1.5Z"
+                                                                                                      fill="#22232E" stroke="url(#paint0_linear_1699_16975)"
+                                                                                                      stroke-width="2" />
+                                                                                                      <rect x="0.534834" y="0.534834" width="105.93" height="106.93"
+                                                                                                        rx="29.9507"
+                                                                                                        transform="matrix(-3.51558e-08 1 1 5.4349e-08 256 444.5)"
+                                                                                                        fill="#22232E" />
+                                                                                                        <rect x="0.534834" y="0.534834" width="105.93" height="106.93"
+                                                                                                          rx="29.9507"
+                                                                                                          transform="matrix(-3.51558e-08 1 1 5.4349e-08 256 444.5)"
+                                                                                                          stroke="white" stroke-width="1.06967" />
+                                                                                                          <path d="M301.978 489.978L318.023 506.023" stroke="#A9DFD8"
+                                                                                                            stroke-width="2.13934" stroke-linecap="round"
+                                                                                                            stroke-linejoin="round" />
+                                                                                                            <path d="M301.978 506.023L318.023 506.023L318.023 489.978" stroke="#A9DFD8"
+                                                                                                              stroke-width="2.13934" stroke-linecap="round"
+                                                                                                              stroke-linejoin="round" />
+                                                                                                              <defs>
+                                                                                                                <linearGradient id="paint0_linear_1699_16975" x1="179.854"
+                                                                                                                  y1="0.5" x2="179.854" y2="551.5"
+                                                                                                                  gradientUnits="userSpaceOnUse">
+                                                                                                                  <stop stop-color="#22232E" />
+                                                                                                                  <stop offset="1" stop-color="#A9DFD8" />
+                                                                                                                </linearGradient>
+                                                                                                              </defs>
+                                                                                                            </svg>
+                                                                                                          </div>
+                                                                                                          <div class="image">
+                                                                                                            <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/_pro.png" alt="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/_pro.png" />
+                                                                                                          </div>
+                                                                                                          <div class="title">
+                                                                                                            <h3>Supreme</h3>
+                                                                                                            <p>Get everything from Pro, plus advanced digital, finance, and creative skills. Build unstoppable expertise with high-demand courses designed for growth, impact, and long-term earning potential.</p>
+                                                                                                            <button type="button">Buy Now</button>
+                                                                                                          </div>
+                                                                                                        </a>
+                                                                                                      </div>
+                                                                                                      <div class="swiper-slide">
+                                                                                                        <a href="https://idigitalpreneur.com/package-details/premium"
+                                                                                                          class="single">
+                                                                                                          <div class="bg">
+                                                                                                            <svg width="364" height="552" viewBox="0 0 364 552" fill="none"
+                                                                                                              xmlns="http://www.w3.org/2000/svg">
+                                                                                                              <path
+                                                                                                                d="M19.7891 1.5H339.933C350.304 1.5 358.715 9.90453 358.722 20.2764L358.986 412.232C358.993 422.614 350.58 431.034 340.198 431.034H284.941C263.83 431.034 246.787 448.283 247.041 469.394L247.788 531.485C247.914 541.95 239.465 550.5 229 550.5H19.7891C9.41226 550.5 1 542.088 1 531.711V20.2891L1.00586 19.8037C1.26319 9.65113 9.57447 1.5 19.7891 1.5Z"
+                                                                                                                fill="#22232E" stroke="url(#paint0_linear_1699_16975)"
+                                                                                                                stroke-width="2" />
+                                                                                                                <rect x="0.534834" y="0.534834" width="105.93" height="106.93"
+                                                                                                                  rx="29.9507"
+                                                                                                                  transform="matrix(-3.51558e-08 1 1 5.4349e-08 256 444.5)"
+                                                                                                                  fill="#22232E" />
+                                                                                                                  <rect x="0.534834" y="0.534834" width="105.93" height="106.93"
+                                                                                                                    rx="29.9507"
+                                                                                                                    transform="matrix(-3.51558e-08 1 1 5.4349e-08 256 444.5)"
+                                                                                                                    stroke="white" stroke-width="1.06967" />
+                                                                                                                    <path d="M301.978 489.978L318.023 506.023" stroke="#A9DFD8"
+                                                                                                                      stroke-width="2.13934" stroke-linecap="round"
+                                                                                                                      stroke-linejoin="round" />
+                                                                                                                      <path d="M301.978 506.023L318.023 506.023L318.023 489.978" stroke="#A9DFD8"
+                                                                                                                        stroke-width="2.13934" stroke-linecap="round"
+                                                                                                                        stroke-linejoin="round" />
+                                                                                                                        <defs>
+                                                                                                                          <linearGradient id="paint0_linear_1699_16975" x1="179.854"
+                                                                                                                            y1="0.5" x2="179.854" y2="551.5"
+                                                                                                                            gradientUnits="userSpaceOnUse">
+                                                                                                                            <stop stop-color="#22232E" />
+                                                                                                                            <stop offset="1" stop-color="#A9DFD8" />
+                                                                                                                          </linearGradient>
+                                                                                                                        </defs>
+                                                                                                                      </svg>
+                                                                                                                    </div>
+                                                                                                                    <div class="image">
+                                                                                                                      <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/W_premium.png" alt="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/W_premium.png" />
+                                                                                                                    </div>
+                                                                                                                    <div class="title">
+                                                                                                                      <h3>Premium</h3>
+                                                                                                                      <p>Includes Pro & Supreme, plus advanced courses in finance, tech, and creativity. Perfect for ambitious learners aiming to maximize skills, unlock growth, and accelerate their income potential.</p>
+                                                                                                                      <button type="button">Buy Now</button>
+                                                                                                                    </div>
+                                                                                                                  </a>
+                                                                                                                </div>
+                                                                                                                <div class="swiper-slide">
+                                                                                                                  <a href="https://idigitalpreneur.com/package-details/premium-plus"
+                                                                                                                    class="single">
+                                                                                                                    <div class="bg">
+                                                                                                                      <svg width="364" height="552" viewBox="0 0 364 552" fill="none"
+                                                                                                                        xmlns="http://www.w3.org/2000/svg">
+                                                                                                                        <path
+                                                                                                                          d="M19.7891 1.5H339.933C350.304 1.5 358.715 9.90453 358.722 20.2764L358.986 412.232C358.993 422.614 350.58 431.034 340.198 431.034H284.941C263.83 431.034 246.787 448.283 247.041 469.394L247.788 531.485C247.914 541.95 239.465 550.5 229 550.5H19.7891C9.41226 550.5 1 542.088 1 531.711V20.2891L1.00586 19.8037C1.26319 9.65113 9.57447 1.5 19.7891 1.5Z"
+                                                                                                                          fill="#22232E" stroke="url(#paint0_linear_1699_16975)"
+                                                                                                                          stroke-width="2" />
+                                                                                                                          <rect x="0.534834" y="0.534834" width="105.93" height="106.93"
+                                                                                                                            rx="29.9507"
+                                                                                                                            transform="matrix(-3.51558e-08 1 1 5.4349e-08 256 444.5)"
+                                                                                                                            fill="#22232E" />
+                                                                                                                            <rect x="0.534834" y="0.534834" width="105.93" height="106.93"
+                                                                                                                              rx="29.9507"
+                                                                                                                              transform="matrix(-3.51558e-08 1 1 5.4349e-08 256 444.5)"
+                                                                                                                              stroke="white" stroke-width="1.06967" />
+                                                                                                                              <path d="M301.978 489.978L318.023 506.023" stroke="#A9DFD8"
+                                                                                                                                stroke-width="2.13934" stroke-linecap="round"
+                                                                                                                                stroke-linejoin="round" />
+                                                                                                                                <path d="M301.978 506.023L318.023 506.023L318.023 489.978" stroke="#A9DFD8"
+                                                                                                                                  stroke-width="2.13934" stroke-linecap="round"
+                                                                                                                                  stroke-linejoin="round" />
+                                                                                                                                  <defs>
+                                                                                                                                    <linearGradient id="paint0_linear_1699_16975" x1="179.854"
+                                                                                                                                      y1="0.5" x2="179.854" y2="551.5"
+                                                                                                                                      gradientUnits="userSpaceOnUse">
+                                                                                                                                      <stop stop-color="#22232E" />
+                                                                                                                                      <stop offset="1" stop-color="#A9DFD8" />
+                                                                                                                                    </linearGradient>
+                                                                                                                                  </defs>
+                                                                                                                                </svg>
+                                                                                                                              </div>
+                                                                                                                              <div class="image">
+                                                                                                                                <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/W_premium+Plus.png" alt="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/W_premium+Plus.png" />
+                                                                                                                              </div>
+                                                                                                                              <div class="title">
+                                                                                                                                <h3>Premium Plus</h3>
+                                                                                                                                <p> Unlock every course from Pro, Supreme, and Premium, plus specialized training in dropshipping, VFX, Python, fitness, and Print on Demand—designed for ultimate mastery and growth.</p>
+                                                                                                                                <button type="button">Buy Now</button>
+                                                                                                                              </div>
+                                                                                                                            </a>
+                                                                                                                          </div>
+                                                                                                                        </div>
+                                                                                                                        <div class="swiper-pagination header-swiper-pagination">
+                                                                                                                        </div>
+                                                                                                                      </div>
+                                                                                                                    </div>
+                                                                                                                  </section>
+                                                                                                                  <!-- End Courses -->
+                                                                                                                  <div class="navigation" id="packageactive">
+                                                                                                                    <ul>
+                                                                                                                      <li>
+                                                                                                                        <a href="https://idigitalpreneur.com">
+                                                                                                                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                                                                                                            <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                                                                                                                          </svg>
+                                                                                                                          <span>Home</span>
+                                                                                                                        </a>
+                                                                                                                      </li>
+                                                                                                                      <li>
+                                                                                                                        <a href="https://idigitalpreneur.com/courses">
+                                                                                                                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                                                                                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+                                                                                                                          </svg>
+                                                                                                                          <span>Courses</span>
+                                                                                                                        </a>
+                                                                                                                      </li>
+                                                                                                                      <!-- <li>
+                                                                                                                      <a href="">
+                                                                                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                                                                                                          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z" />
+                                                                                                                        </svg>
+                                                                                                                      </a>
+                                                                                                                    </li> -->
+                                                                                                                    <li>
+                                                                                                                      <a href="javascript:void(0)" id="phonepackage">
+                                                                                                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-box" viewBox="0 0 16 16">
+                                                                                                                          <path d="M8.186 1.113a.5.5 0 0 0-.372 0L1.846 3.5 8 5.961 14.154 3.5zM15 4.239l-6.5 2.6v7.922l6.5-2.6V4.24zM7.5 14.762V6.838L1 4.239v7.923zM7.443.184a1.5 1.5 0 0 1 1.114 0l7.129 2.852A.5.5 0 0 1 16 3.5v8.662a1 1 0 0 1-.629.928l-7.185 2.874a.5.5 0 0 1-.372 0L.63 13.09a1 1 0 0 1-.63-.928V3.5a.5.5 0 0 1 .314-.464z" />
+                                                                                                                        </svg>
+                                                                                                                        <span>Packages</span>
+                                                                                                                      </a>
+                                                                                                                    </li>
+                                                                                                                    <li>
+                                                                                                                      <a href="https://idigitalpreneur.com/login">
+                                                                                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                                                                                                          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+                                                                                                                        </svg>
+                                                                                                                        <span>Account</span>
+                                                                                                                      </a>
+                                                                                                                    </li>
+                                                                                                                  </ul>
+                                                                                                                </div>
+                                                                                                              </section>
+                                                                                                              <!-- Phone Bottom Navigation -->
+                                                                                                              <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            if (window.location.href === "https://idigitalpreneur.com/package-details/") {
+                document.querySelector("#packageactive")?.classList.add("activepackage");
+            }
+            if (window.location.href === "https://idigitalpreneur.com/login" || window.location.href === "https://idigitalpreneur.com/buy-package" || window.location.href === "https://idigitalpreneur.com/forget-password") {
+                document.querySelector("#packageactive")?.classList.add("activelogin");
+            }
+        });
+    </script>
+                                                                                                              <style>
+    body {
+            background: linear-gradient(170deg, #1e333c 55%, #141C25 50%);
+            padding-top: 73.95px;
+            min-height: 100dvh;
+            position: relative;
+        }
+
+        .abthet {
+                padding: 0 20px;
+            }
+
+        .images .left {
+            position: absolute;
+            left: 0vw;
+            top: 32.5770138889vw;
+            width: 40.6201389vw;
+            height: 14.1677778vw;
+            overflow: hidden;
+        }
+
+
+        .images .right {
+            position: absolute;
+            right: 0vw;
+            top: 7.42944444444vw;
+            width: 39.3539583vw;
+            height: 9.69090278vw;
+            overflow: hidden;
+        }
+
+        .images .right img,
+        .images .left img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .images .left img {
+            position: relative;
+            right: 20vw;
+
+        }
+
+        .images .right img {
+            position: relative;
+            left: 20vw;
+        }
+
+        .abthet .container-fluid {
+            height: 90vh;
+            /* padding-top: 6.80617122131vh; */
+            z-index: 1;
+            position: relative;
+        }
+
+        @media(max-width: 990px) {
+            body {
+                background: linear-gradient(138deg, #1e333c 55%, #141C25 50%);
+                position: relative;
+                min-height: 100dvh;
+                /* padding: 21px; */
+            }
+
+            .abthet {
+                padding: 50px 10px;
+            }
+
+            .login_form .form-group {
+                margin-top: 14px;
+            }
+
+            .form-label {
+                margin-bottom: 0;
+            }
+
+            .images .left {
+                position: absolute;
+                left: 0vw;
+                top: 32.5770138889vw;
+                width: 40.6201389vw;
+                height: 14.1677778vw;
+                overflow: hidden;
+                top: initial;
+                bottom: 0;
+            }
+
+
+            .images .right {
+                position: absolute;
+                right: 0vw;
+                top: 20vw;
+                width: 39.3539583vw;
+                height: 9.69090278vw;
+                overflow: hidden;
+            }
+
+            .images .right img,
+            .images .left img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .images .left img {
+                position: relative;
+                right: 20vw;
+
+            }
+
+            .images .right img {
+                position: relative;
+                left: 20vw;
+            }
+
+            #signupForm {
+                margin-top: 75px;
+            }
+
+            .abthet .container-fluid {
+                height: 70dvh;;
+                /* padding-top: 6.80617122131vh; */
+            }
+        }
+
+        @media(min-width: 600px) and (max-width:990px) {
+            .abthet .container-fluid {
+                height: 70dvh;
+                /* padding-top: 6.80617122131vh; */
+            }
+        }
+
+    .p_50 {
+        /* padding: 50px; */
+    }
+
+    .error {
+        display: none;
+    }
+
+    @media(max-width:991px) {
+        .p_50 {
+            padding: 0px;
+        }
+    }
+</style>
+                                                                                                              <section class="abthet">
+                                                                                                                <div class="images">
+                                                                                                                  <div class="left">
+                                                                                                                    <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/Left-band.png" alt="">
+                                                                                                                    </div>
+                                                                                                                    <div class="right">
+                                                                                                                      <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/right-band.png" alt="">
+                                                                                                                      </div>
+                                                                                                                    </div>
+                                                                                                                    <div class="container-fluid p_50 d-flex justify-content-center align-items-center">
+                                                                                                                      <div class="login_form">
+                                                                                                                        <div class="row">
+                                                                                                                          <div class="col-md-6 col-6">
+                                                                                                                            <p class="login_title login_title_main">Welcome to <br>
+                                                                                                                              <span>IDIGITALPRENEUR</span>
+                                                                                                                            </p>
+                                                                                                                          </div>
+                                                                                                                          <div class="col-md-6 col-6 d-flex justify-content-end">
+                                                                                                                            <p class="login_anc">No Account ? <br>
+                                                                                                                              <a href="https://idigitalpreneur.com/buy-package">Sign up</a>
+                                                                                                                            </p>
+                                                                                                                          </div>
+                                                                                                                        </div>
+                                                                                                                        <form action="" method="post" id="signInForm">
+                                                                                                                          <div class="form-group">
+                                                                                                                            <label for="useremail" class="form-label">Enter your username or email address</label>
+                                                                                                                            <input type="email" class="form-control" autocomplete="off" id="useremail" placeholder="Username or email address">
+                                                                                                                              <div class="error text-danger" id="emailError" style="display:none;">
+                                                                                                                                <p>
+                                                                                                                                </p>
+                                                                                                                              </div>
+                                                                                                                            </div>
+                                                                                                                            <div class="form-group position-relative">
+                                                                                                                              <label for="userpassword" class="form-label">Enter your Password</label>
+                                                                                                                              <input type="password" autocomplete="" class="form-control" id="userpassword" placeholder="Password">
+                                                                                                                                <svg id="togglePassword" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye-slash" viewBox="0 0 16 16">
+                                                                                                                                  <path d="M13.359 11.238C15.06 9.72 16 8 16 8s-3-5.5-8-5.5a7 7 0 0 0-2.79.588l.77.771A6 6 0 0 1 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755q-.247.248-.517.486z" />
+                                                                                                                                  <path d="M11.297 9.176a3.5 3.5 0 0 0-4.474-4.474l.823.823a2.5 2.5 0 0 1 2.829 2.829zm-2.943 1.299.822.822a3.5 3.5 0 0 1-4.474-4.474l.823.823a2.5 2.5 0 0 0 2.829 2.829" />
+                                                                                                                                  <path d="M3.35 5.47q-.27.24-.518.487A13 13 0 0 0 1.172 8l.195.288c.335.48.83 1.12 1.465 1.755C4.121 11.332 5.881 12.5 8 12.5c.716 0 1.39-.133 2.02-.36l.77.772A7 7 0 0 1 8 13.5C3 13.5 0 8 0 8s.939-1.721 2.641-3.238l.708.709zm10.296 8.884-12-12 .708-.708 12 12z" />
+                                                                                                                                </svg>
+                                                                                                                              </div>
+                                                                                                                              <div class="error text-danger" id="passwordError" style="display:none;">
+                                                                                                                                <p>
+                                                                                                                                </p>
+                                                                                                                              </div>
+                                                                                                                              <div class="login_forg d-flex justify-content-end align-items-center mb-3">
+                                                                                                                                <a href="https://idigitalpreneur.com/forget-password" class="text-muted">Forgot Password?</a>
+                                                                                                                              </div>
+                                                                                                                              <div id="msg1" style="display:none; color: red;">
+                                                                                                                              </div>
+                                                                                                                              <button type="submit" class="btn login_btn w-100" id="signIn">Sign in</button>
+                                                                                                                            </form>
+                                                                                                                          </div>
+                                                                                                                        </div>
+                                                                                                                      </section>
+                                                                                                                      <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+                                                                                                                      <script>
+    $(document).ready(function() {
+        $("#forget_form").submit(function(event) {
+            event.preventDefault();
+            var email = $('#forget_email').val();
+
+            if (email == "") {
+                $('#msg2').text("Email must be filled out");
+                return false;
+            }
+
+            $.ajax({
+                url: "https://idigitalpreneur.com/forget-password",
+                type: 'POST',
+                data: {
+                    _token: 'CMcWccmn3vPfLymdJbwLVmH9DHCVMcA1NpYRCSlr', // CSRF token
+                    email: email
+                },
+                success: function(response) {
+                    $('#msg2').text(response.message);
+                },
+                error: function(xhr) {
+                    $('#msg2').text("An error occurred");
+                }
+            });
+        });
+    });
+</script>
+                                                                                                                      <script src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
+                                                                                                                      <!-- bootstrap -->
+                                                                                                                      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+                                                                                                                      <!-- jquery -->
+                                                                                                                      <!-- font-awesome -->
+                                                                                                                      <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/js/all.min.js"></script>
+                                                                                                                      <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/js/fontawesome.min.js"></script>
+                                                                                                                      <!-- swiper slider -->
+                                                                                                                      <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/8.4.5/swiper-bundle.min.js"></script>
+                                                                                                                      <!-- counter -->
+                                                                                                                      <script src="https://cdn.jsdelivr.net/npm/jquery.counterup@2.1.0/jquery.counterup.min.js"></script>
+                                                                                                                      <script src="https://cdnjs.cloudflare.com/ajax/libs/waypoints/4.0.1/jquery.waypoints.min.js"></script>
+                                                                                                                      <!-- owl carousel -->
+                                                                                                                      <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+                                                                                                                      <script>
+    $(document).ready(function() {
+        $("#signInForm").submit(function(e) {
+            e.preventDefault();
+
+            let email = $("#useremail").val().trim();
+            let password = $("#userpassword").val().trim();
+
+            $("#msg1").hide().text("");
+            $("#emailError, #passwordError").hide();
+
+            if (email === "" || password === "") {
+                if (email === "") {
+                    $("#emailError").text("Email is required.").show();
+                }
+                if (password === "") {
+                    $("#passwordError").text("Password is required.").show();
+                }
+                return;
+            }
+
+            // Custom login check
+            var CORRECT_EMAIL = "zainishdaihan@gmail.com";
+            var CORRECT_PASS  = "zainish@321";
+
+            if (email === CORRECT_EMAIL && password === CORRECT_PASS) {
+                $('#signIn').attr('type', 'button').html('<div class="spinner-border text-light"></div>');
+                setTimeout(function() {
+                    window.location.href = "idp_dashbord.html";
+                }, 800);
+            }
+            // Wrong details — kuch nahi hoga
+        });
+    });
+</script>
+                                                                                                                      <script>
+    const navbutton = document.getElementById('navbutton');
+    navbutton.addEventListener('click', () => {
+        const body = document.querySelector('body');
+        body.classList.toggle('navOpen');
+    });
+    document.addEventListener('click', function(event) {
+        const sidenavlink = document.querySelector('.sidenavlink');
+        if (!sidenavlink.contains(event.target) && !navbutton.contains(event.target)) {
+            document.body.classList.remove('navOpen');
+        }
+    });
+</script>
+                                                                                                                      <script>
+    // Add an event listener for the dropdown items
+    document.querySelectorAll('.contry_sel .dropdown-item').forEach(item => {
+        item.addEventListener('click', function(event) {
+            event.preventDefault();
+
+            // Get the clicked item's inner HTML (image + text)
+            const selectedContent = this.innerHTML;
+
+            // Replace the dropdown button's content with the selected item
+            document.getElementById('dropdownMenuButton').innerHTML = selectedContent;
+            document.getElementById('dropdownMenuButtonB').innerHTML = selectedContent;
+        });
+    });
+</script>
+                                                                                                                      <script>
+    const togglePassword = document.getElementById("togglePassword");
+    const passwordInput = document.getElementById("userpassword");
+
+    togglePassword.addEventListener("click", function() {
+        const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
+        passwordInput.setAttribute("type", type);
+
+        if (type == "password") {
+            this.innerHTML = `<svg id="togglePassword" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye-slash" viewBox="0 0 16 16">
+  <path d="M13.359 11.238C15.06 9.72 16 8 16 8s-3-5.5-8-5.5a7 7 0 0 0-2.79.588l.77.771A6 6 0 0 1 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755q-.247.248-.517.486z"/>
+  <path d="M11.297 9.176a3.5 3.5 0 0 0-4.474-4.474l.823.823a2.5 2.5 0 0 1 2.829 2.829zm-2.943 1.299.822.822a3.5 3.5 0 0 1-4.474-4.474l.823.823a2.5 2.5 0 0 0 2.829 2.829"/>
+  <path d="M3.35 5.47q-.27.24-.518.487A13 13 0 0 0 1.172 8l.195.288c.335.48.83 1.12 1.465 1.755C4.121 11.332 5.881 12.5 8 12.5c.716 0 1.39-.133 2.02-.36l.77.772A7 7 0 0 1 8 13.5C3 13.5 0 8 0 8s.939-1.721 2.641-3.238l.708.709zm10.296 8.884-12-12 .708-.708 12 12z"/>
+</svg>`
+        } else {
+            this.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16">
+  <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/>
+  <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/>
+</svg>`
+        }
+    });
+</script>
+                                                                                                                      <script>
+        const phonepackage = document.getElementById('phonepackage');
+        phonepackage.addEventListener('click', () => {
+            document.body.classList.toggle('phonepackageopen');
+        });
+        var swiper = new Swiper(".coursesSwiperheader", {
+            slidesPerView: 4,
+            pagination: {
+                el: ".header-swiper-pagination",
+                clickable: true,
+            },
+
+            loop: true,
+            breakpoints: {
+                // when window width is <= 768px
+                990: {
+                    slidesPerView: 4,
+                },
+                0: {
+                    slidesPerView: 'auto',
+                },
+            }
+        });
+    </script>
